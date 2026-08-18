@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #ff9d01;
+  --color-brand-dark: #e68d00;
+  --color-sidebar: #042954;
+  --color-sidebar-hover: #053366;
+  --color-sidebar-active: #053366;
+  --color-surface: #f0f1f3;
+  --color-card: #ffffff;
+  --color-text-main: #111111;
+  --color-text-muted: #8a909d;
+  --font-sans: var(--font-hanken), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --radius-4xl: 2rem;
+}
+
+body {
+  background-color: #f0f1f3;
+  color: #111111;
+  font-family: var(--font-hanken), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Sidebar item transitions and active indicators */
+.sidebar-link {
+  transition: all 0.2s ease-in-out;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  background-color: #053366;
+  border-left-color: #ff9d01;
+  color: #ff9d01;
+}
+
+.sidebar-link.active svg,
+.sidebar-link:hover svg,
+.sidebar-link.active i,
+.sidebar-link:hover i {
+  color: #ff9d01;
+}
+
+/* Stat card icon backgrounds */
+.icon-bg-green {
+  background-color: #d1f3e0;
+  color: #39c781;
+}
+
+.icon-bg-blue {
+  background-color: #e1f1ff;
+  color: #4099ff;
+}
+
+.icon-bg-yellow {
+  background-color: #fff2d8;
+  color: #ffa201;
+}
+
+.icon-bg-red {
+  background-color: #ffeaea;
+  color: #ff0000;
+}
+
+/* Custom scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #c2c9d6;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #9aa5b9;
+}
+
+/* Notice board specific scrollbar */
+.notice-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.notice-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.notice-scrollbar::-webkit-scrollbar-thumb {
+  background: #3f51b5;
+  border-radius: 10px;
+}
+
+.notice-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #303f9f;
+}
