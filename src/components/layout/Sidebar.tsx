@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -23,40 +23,57 @@ import {
   faMapLocationDot,
   faGear,
   faChevronRight,
+  faAngleDown,
 } from "@fortawesome/free-solid-svg-icons";
 import {
   faCalendarDays,
   faEnvelope,
 } from "@fortawesome/free-regular-svg-icons";
 
+export type DashboardType = "admin" | "students" | "parents" | "teachers";
+
 interface SidebarProps {
   isOpen: boolean;
   onToggle: () => void;
-  activeTab?: string;
+  currentDashboard: DashboardType;
+  onSelectDashboard: (type: DashboardType) => void;
 }
 
-const navItems = [
-  { id: "dashboard", label: "Dashboard", href: "#", icon: faGaugeHigh, hasSubmenu: true, active: true },
-  { id: "students", label: "Students", href: "#", icon: faUserGraduate, hasSubmenu: true },
-  { id: "teachers", label: "Teachers", href: "#", icon: faChalkboardUser, hasSubmenu: true },
-  { id: "parents", label: "Parents", href: "#", icon: faUsers, hasSubmenu: true },
-  { id: "library", label: "Library", href: "#", icon: faBook, hasSubmenu: true },
-  { id: "account", label: "Account", href: "#", icon: faFileInvoiceDollar, hasSubmenu: true },
-  { id: "class", label: "Class", href: "#", icon: faLandmark, hasSubmenu: true },
-  { id: "subject", label: "Subject", href: "#", icon: faBookOpen, hasSubmenu: false },
-  { id: "class-routine", label: "Class Routine", href: "#", icon: faCalendarDays, hasSubmenu: false },
-  { id: "attendance", label: "Attendance", href: "#", icon: faClipboardUser, hasSubmenu: false },
-  { id: "exam", label: "Exam", href: "#", icon: faFileSignature, hasSubmenu: true },
-  { id: "transport", label: "Transport", href: "#", icon: faBus, hasSubmenu: false },
-  { id: "hostel", label: "Hostel", href: "#", icon: faBuilding, hasSubmenu: false },
-  { id: "notice", label: "Notice", href: "#", icon: faClipboardList, hasSubmenu: false },
-  { id: "message", label: "Message", href: "#", icon: faEnvelope, hasSubmenu: false },
-  { id: "ui-elements", label: "UI Elements", href: "#", icon: faLayerGroup, hasSubmenu: true },
-  { id: "map", label: "Map", href: "#", icon: faMapLocationDot, hasSubmenu: false },
-  { id: "settings", label: "Account", href: "#", icon: faGear, hasSubmenu: false },
+const dashboardSubItems: { id: DashboardType; label: string }[] = [
+  { id: "admin", label: "Admin" },
+  { id: "students", label: "Students" },
+  { id: "parents", label: "Parents" },
+  { id: "teachers", label: "Teachers" },
 ];
 
-export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
+const mainNavItems = [
+  { id: "students-nav", label: "Students", icon: faUserGraduate, hasSubmenu: true },
+  { id: "teachers-nav", label: "Teachers", icon: faChalkboardUser, hasSubmenu: true },
+  { id: "parents-nav", label: "Parents", icon: faUsers, hasSubmenu: true },
+  { id: "library", label: "Library", icon: faBook, hasSubmenu: true },
+  { id: "account", label: "Account", icon: faFileInvoiceDollar, hasSubmenu: true },
+  { id: "class", label: "Class", icon: faLandmark, hasSubmenu: true },
+  { id: "subject", label: "Subject", icon: faBookOpen, hasSubmenu: false },
+  { id: "class-routine", label: "Class Routine", icon: faCalendarDays, hasSubmenu: false },
+  { id: "attendance", label: "Attendance", icon: faClipboardUser, hasSubmenu: false },
+  { id: "exam", label: "Exam", icon: faFileSignature, hasSubmenu: true },
+  { id: "transport", label: "Transport", icon: faBus, hasSubmenu: false },
+  { id: "hostel", label: "Hostel", icon: faBuilding, hasSubmenu: false },
+  { id: "notice", label: "Notice", icon: faClipboardList, hasSubmenu: false },
+  { id: "message", label: "Message", icon: faEnvelope, hasSubmenu: false },
+  { id: "ui-elements", label: "UI Elements", icon: faLayerGroup, hasSubmenu: true },
+  { id: "map", label: "Map", icon: faMapLocationDot, hasSubmenu: false },
+  { id: "settings", label: "Account", icon: faGear, hasSubmenu: false },
+];
+
+export default function Sidebar({
+  isOpen,
+  onToggle,
+  currentDashboard,
+  onSelectDashboard,
+}: SidebarProps) {
+  const [isDashboardMenuOpen, setIsDashboardMenuOpen] = useState(true);
+
   return (
     <>
       {/* Mobile Backdrop */}
@@ -92,38 +109,82 @@ export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
         </div>
 
         {/* Navigation Links with custom scrollbar */}
-        <div className="flex-1 overflow-y-auto py-4 custom-scrollbar">
-          <nav className="space-y-1" aria-label="Main Navigation">
-            {navItems.map((item) => {
-              const isActive = item.active;
-              return (
-                <Link
-                  key={item.id}
-                  href={item.href}
-                  className={`sidebar-link flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium ${
-                    isActive
-                      ? "active bg-sidebar-hover text-brand border-brand font-semibold"
-                      : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover hover:border-brand"
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="w-5 flex justify-center text-center">
-                      <FontAwesomeIcon
-                        icon={item.icon}
-                        className={`text-base ${isActive ? "text-brand" : ""}`}
-                      />
-                    </span>
-                    <span>{item.label}</span>
-                  </div>
-                  {item.hasSubmenu && (
+        <div className="flex-1 overflow-y-auto py-3 custom-scrollbar">
+          <nav className="space-y-0.5" aria-label="Main Navigation">
+            {/* Dashboard Accordion Item */}
+            <div>
+              <button
+                onClick={() => setIsDashboardMenuOpen(!isDashboardMenuOpen)}
+                className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all ${
+                  isDashboardMenuOpen
+                    ? "bg-sidebar-hover text-white border-brand font-semibold"
+                    : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <span className="w-5 flex justify-center text-center">
                     <FontAwesomeIcon
-                      icon={faChevronRight}
-                      className="text-[11px] opacity-70"
+                      icon={faGaugeHigh}
+                      className={`text-base ${isDashboardMenuOpen ? "text-brand" : ""}`}
                     />
-                  )}
-                </Link>
-              );
-            })}
+                  </span>
+                  <span>Dashboard</span>
+                </div>
+                <FontAwesomeIcon
+                  icon={isDashboardMenuOpen ? faAngleDown : faChevronRight}
+                  className="text-xs opacity-70"
+                />
+              </button>
+
+              {/* Submenu: Admin, Students, Parents, Teachers */}
+              {isDashboardMenuOpen && (
+                <div className="bg-[#031f3f] py-1.5 space-y-0.5">
+                  {dashboardSubItems.map((subItem) => {
+                    const isActive = currentDashboard === subItem.id;
+                    return (
+                      <button
+                        key={subItem.id}
+                        onClick={() => onSelectDashboard(subItem.id)}
+                        className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
+                          isActive
+                            ? "text-brand font-bold"
+                            : "text-[#8a9bb5] hover:text-white"
+                        }`}
+                      >
+                        <FontAwesomeIcon
+                          icon={faChevronRight}
+                          className={`text-[9px] transition-transform ${
+                            isActive ? "text-brand opacity-100" : "opacity-40"
+                          }`}
+                        />
+                        <span>{subItem.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Other Main Navigation Links */}
+            {mainNavItems.map((item) => (
+              <button
+                key={item.id}
+                className="w-full flex items-center justify-between px-6 py-3 border-l-4 border-transparent text-sm font-medium text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover hover:border-brand transition-all text-left"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="w-5 flex justify-center text-center">
+                    <FontAwesomeIcon icon={item.icon} className="text-base" />
+                  </span>
+                  <span>{item.label}</span>
+                </div>
+                {item.hasSubmenu && (
+                  <FontAwesomeIcon
+                    icon={faChevronRight}
+                    className="text-[11px] opacity-70"
+                  />
+                )}
+              </button>
+            ))}
           </nav>
         </div>
       </aside>

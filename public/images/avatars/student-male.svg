@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="58" fill="#4dd0e1" />
+  <!-- Male Student Illustration -->
+  <circle cx="60" cy="52" r="22" fill="#ffd1b3" />
+  <!-- Hair -->
+  <path d="M40 46 C40 30 48 24 60 24 C72 24 80 30 80 46 C76 40 70 34 60 34 C50 34 44 40 40 46 Z" fill="#8d4004" />
+  <!-- Eyes & Smile -->
+  <circle cx="52" cy="52" r="2.5" fill="#1c2833" />
+  <circle cx="68" cy="52" r="2.5" fill="#1c2833" />
+  <path d="M56 60 Q60 64 64 60" stroke="#e07a5f" stroke-width="2" stroke-linecap="round" fill="none" />
+  <!-- Body/Clothes -->
+  <path d="M36 100 C36 82 45 74 60 74 C75 74 84 82 84 100 Z" fill="#d9534f" />
+  <path d="M54 74 L60 84 L66 74 Z" fill="#ffffff" />
+</svg>
