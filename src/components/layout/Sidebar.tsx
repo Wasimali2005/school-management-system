@@ -30,24 +30,38 @@ import {
   faEnvelope,
 } from "@fortawesome/free-regular-svg-icons";
 
-export type DashboardType = "admin" | "students" | "parents" | "teachers";
+export type NavViewType =
+  | "admin-dashboard"
+  | "student-dashboard"
+  | "parents-dashboard"
+  | "teacher-dashboard"
+  | "all-students"
+  | "student-details"
+  | "admission-form"
+  | "student-promotion";
 
 interface SidebarProps {
   isOpen: boolean;
   onToggle: () => void;
-  currentDashboard: DashboardType;
-  onSelectDashboard: (type: DashboardType) => void;
+  currentView: NavViewType;
+  onSelectView: (view: NavViewType) => void;
 }
 
-const dashboardSubItems: { id: DashboardType; label: string }[] = [
-  { id: "admin", label: "Admin" },
-  { id: "students", label: "Students" },
-  { id: "parents", label: "Parents" },
-  { id: "teachers", label: "Teachers" },
+const dashboardSubItems: { id: NavViewType; label: string }[] = [
+  { id: "admin-dashboard", label: "Admin" },
+  { id: "student-dashboard", label: "Students" },
+  { id: "parents-dashboard", label: "Parents" },
+  { id: "teacher-dashboard", label: "Teachers" },
 ];
 
-const mainNavItems = [
-  { id: "students-nav", label: "Students", icon: faUserGraduate, hasSubmenu: true },
+const studentsSubItems: { id: NavViewType; label: string }[] = [
+  { id: "all-students", label: "All Students" },
+  { id: "student-details", label: "Student Details" },
+  { id: "admission-form", label: "Admission Form" },
+  { id: "student-promotion", label: "Student Promotion" },
+];
+
+const remainingNavItems = [
   { id: "teachers-nav", label: "Teachers", icon: faChalkboardUser, hasSubmenu: true },
   { id: "parents-nav", label: "Parents", icon: faUsers, hasSubmenu: true },
   { id: "library", label: "Library", icon: faBook, hasSubmenu: true },
@@ -69,10 +83,18 @@ const mainNavItems = [
 export default function Sidebar({
   isOpen,
   onToggle,
-  currentDashboard,
-  onSelectDashboard,
+  currentView,
+  onSelectView,
 }: SidebarProps) {
-  const [isDashboardMenuOpen, setIsDashboardMenuOpen] = useState(true);
+  const isDashboardSection = currentView.includes("dashboard");
+  const isStudentsSection =
+    currentView === "all-students" ||
+    currentView === "student-details" ||
+    currentView === "admission-form" ||
+    currentView === "student-promotion";
+
+  const [isDashboardOpen, setIsDashboardOpen] = useState(isDashboardSection);
+  const [isStudentsOpen, setIsStudentsOpen] = useState(isStudentsSection);
 
   return (
     <>
@@ -111,12 +133,12 @@ export default function Sidebar({
         {/* Navigation Links with custom scrollbar */}
         <div className="flex-1 overflow-y-auto py-3 custom-scrollbar">
           <nav className="space-y-0.5" aria-label="Main Navigation">
-            {/* Dashboard Accordion Item */}
+            {/* 1. Dashboard Accordion Item */}
             <div>
               <button
-                onClick={() => setIsDashboardMenuOpen(!isDashboardMenuOpen)}
+                onClick={() => setIsDashboardOpen(!isDashboardOpen)}
                 className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all ${
-                  isDashboardMenuOpen
+                  isDashboardSection
                     ? "bg-sidebar-hover text-white border-brand font-semibold"
                     : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
                 }`}
@@ -125,26 +147,26 @@ export default function Sidebar({
                   <span className="w-5 flex justify-center text-center">
                     <FontAwesomeIcon
                       icon={faGaugeHigh}
-                      className={`text-base ${isDashboardMenuOpen ? "text-brand" : ""}`}
+                      className={`text-base ${isDashboardSection ? "text-brand" : ""}`}
                     />
                   </span>
                   <span>Dashboard</span>
                 </div>
                 <FontAwesomeIcon
-                  icon={isDashboardMenuOpen ? faAngleDown : faChevronRight}
+                  icon={isDashboardOpen ? faAngleDown : faChevronRight}
                   className="text-xs opacity-70"
                 />
               </button>
 
-              {/* Submenu: Admin, Students, Parents, Teachers */}
-              {isDashboardMenuOpen && (
+              {/* Dashboard Submenu */}
+              {isDashboardOpen && (
                 <div className="bg-[#031f3f] py-1.5 space-y-0.5">
                   {dashboardSubItems.map((subItem) => {
-                    const isActive = currentDashboard === subItem.id;
+                    const isActive = currentView === subItem.id;
                     return (
                       <button
                         key={subItem.id}
-                        onClick={() => onSelectDashboard(subItem.id)}
+                        onClick={() => onSelectView(subItem.id)}
                         className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
                           isActive
                             ? "text-brand font-bold"
@@ -165,8 +187,62 @@ export default function Sidebar({
               )}
             </div>
 
-            {/* Other Main Navigation Links */}
-            {mainNavItems.map((item) => (
+            {/* 2. Students Accordion Item */}
+            <div>
+              <button
+                onClick={() => setIsStudentsOpen(!isStudentsOpen)}
+                className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all ${
+                  isStudentsSection
+                    ? "bg-sidebar-hover text-white border-brand font-semibold"
+                    : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <span className="w-5 flex justify-center text-center">
+                    <FontAwesomeIcon
+                      icon={faUserGraduate}
+                      className={`text-base ${isStudentsSection ? "text-brand" : ""}`}
+                    />
+                  </span>
+                  <span>Students</span>
+                </div>
+                <FontAwesomeIcon
+                  icon={isStudentsOpen ? faAngleDown : faChevronRight}
+                  className="text-xs opacity-70"
+                />
+              </button>
+
+              {/* Students Submenu: All Students, Student Details, Admission Form, Student Promotion */}
+              {isStudentsOpen && (
+                <div className="bg-[#031f3f] py-1.5 space-y-0.5">
+                  {studentsSubItems.map((subItem) => {
+                    const isActive = currentView === subItem.id;
+                    return (
+                      <button
+                        key={subItem.id}
+                        onClick={() => onSelectView(subItem.id)}
+                        className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
+                          isActive
+                            ? "text-brand font-bold"
+                            : "text-[#8a9bb5] hover:text-white"
+                        }`}
+                      >
+                        <FontAwesomeIcon
+                          icon={faChevronRight}
+                          className={`text-[9px] transition-transform ${
+                            isActive ? "text-brand opacity-100" : "opacity-40"
+                          }`}
+                        />
+                        <span>{subItem.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* 3. Remaining Nav Items */}
+            {remainingNavItems.map((item) => (
               <button
                 key={item.id}
                 className="w-full flex items-center justify-between px-6 py-3 border-l-4 border-transparent text-sm font-medium text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover hover:border-brand transition-all text-left"
