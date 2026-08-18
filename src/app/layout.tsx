@@ -36,8 +36,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${hankenGrotesk.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col selection:bg-brand selection:text-white">
+    <html
+      lang="en"
+      className={`${hankenGrotesk.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <body
+        className="min-h-full flex flex-col selection:bg-brand selection:text-white"
+        suppressHydrationWarning
+      >
         {children}
       </body>
     </html>

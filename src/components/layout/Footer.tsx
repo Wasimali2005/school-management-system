@@ -12,7 +12,7 @@ export default function Footer() {
   return (
     <footer className="mt-8 pt-4 border-t border-gray-200 text-sm text-gray-500 flex justify-between items-center pb-6">
       <div>
-        © Copyrights <span className="font-bold text-gray-700">akkhor</span> 2019. All rights reserved. Designed by <span className="font-bold text-gray-700">PsdBosS</span>
+        © Copyrights <span className="font-bold text-gray-700">akkhor</span> 2026. All rights reserved. Designed by <span className="font-bold text-gray-700">PsdBosS</span>
       </div>
       <button
         onClick={scrollToTop}
