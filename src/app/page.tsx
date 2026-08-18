@@ -15,43 +15,62 @@ import StudentDetails from "@/components/students/StudentDetails";
 import AdmissionForm from "@/components/students/AdmissionForm";
 import StudentPromotion from "@/components/students/StudentPromotion";
 
+import AllTeachers, { TeacherRecord } from "@/components/teachers/AllTeachers";
+import TeacherDetails from "@/components/teachers/TeacherDetails";
+import AddTeacher from "@/components/teachers/AddTeacher";
+import TeacherPayment from "@/components/teachers/TeacherPayment";
+
 export default function Page() {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  // Sidebar is open by default on desktop, collapsible via hamburger
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [currentView, setCurrentView] = useState<NavViewType>("admin-dashboard");
   const [selectedStudent, setSelectedStudent] = useState<StudentRecord | null>(null);
+  const [selectedTeacher, setSelectedTeacher] = useState<TeacherRecord | null>(null);
 
   const handleSelectStudent = (student: StudentRecord) => {
     setSelectedStudent(student);
     setCurrentView("student-details");
   };
 
+  const handleSelectTeacher = (teacher: TeacherRecord) => {
+    setSelectedTeacher(teacher);
+    setCurrentView("teacher-details");
+  };
+
   return (
     <div className="flex h-screen overflow-hidden bg-surface font-sans text-sm antialiased selection:bg-brand selection:text-white">
-      {/* Navigation Sidebar with collapsible Dashboard and Students submenus */}
+      {/* Navigation Sidebar with collapsible Dashboard, Students, and Teachers submenus */}
       <Sidebar
         isOpen={isSidebarOpen}
         onToggle={() => setIsSidebarOpen(!isSidebarOpen)}
         currentView={currentView}
         onSelectView={(view) => {
           setCurrentView(view);
-          setIsSidebarOpen(false); // Close drawer on mobile upon selection
+          // On small mobile screens, auto-close sidebar drawer upon selection
+          if (typeof window !== "undefined" && window.innerWidth < 1024) {
+            setIsSidebarOpen(false);
+          }
         }}
       />
 
-      {/* Main Content Area */}
-      <div className="flex-1 flex flex-col h-full overflow-hidden relative lg:pl-64">
-        {/* Top Header Bar */}
+      {/* Main Content Area - shifts dynamically when sidebar toggles */}
+      <div
+        className={`flex-1 flex flex-col h-full overflow-hidden relative transition-all duration-300 ease-in-out ${
+          isSidebarOpen ? "lg:pl-64" : "lg:pl-0"
+        }`}
+      >
+        {/* Top Header Bar with Hamburger Button */}
         <Topbar onToggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)} />
 
-        {/* Scrollable Dashboard Body */}
+        {/* Scrollable Dashboard & Pages Body */}
         <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 custom-scrollbar">
-          {/* Dashboards */}
+          {/* 1. Dashboards */}
           {currentView === "admin-dashboard" && <AdminDashboard />}
           {currentView === "student-dashboard" && <StudentDashboard />}
           {currentView === "parents-dashboard" && <ParentsDashboard />}
           {currentView === "teacher-dashboard" && <TeacherDashboard />}
 
-          {/* Students Section Views */}
+          {/* 2. Students Section */}
           {currentView === "all-students" && (
             <AllStudents
               onSelectStudent={handleSelectStudent}
@@ -87,6 +106,22 @@ export default function Page() {
           )}
           {currentView === "admission-form" && <AdmissionForm />}
           {currentView === "student-promotion" && <StudentPromotion />}
+
+          {/* 3. Teachers Section */}
+          {currentView === "all-teachers" && (
+            <AllTeachers
+              onSelectTeacher={handleSelectTeacher}
+              onNavigateToAddTeacher={() => setCurrentView("add-teacher")}
+            />
+          )}
+          {currentView === "teacher-details" && (
+            <TeacherDetails
+              teacherData={selectedTeacher || undefined}
+              onEdit={() => setCurrentView("add-teacher")}
+            />
+          )}
+          {currentView === "add-teacher" && <AddTeacher />}
+          {currentView === "teacher-payment" && <TeacherPayment />}
 
           {/* Page Footer with Designed by Wasim */}
           <Footer />

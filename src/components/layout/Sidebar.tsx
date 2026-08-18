@@ -38,7 +38,11 @@ export type NavViewType =
   | "all-students"
   | "student-details"
   | "admission-form"
-  | "student-promotion";
+  | "student-promotion"
+  | "all-teachers"
+  | "teacher-details"
+  | "add-teacher"
+  | "teacher-payment";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -61,8 +65,14 @@ const studentsSubItems: { id: NavViewType; label: string }[] = [
   { id: "student-promotion", label: "Student Promotion" },
 ];
 
-const remainingNavItems = [
-  { id: "teachers-nav", label: "Teachers", icon: faChalkboardUser, hasSubmenu: true },
+const teachersSubItems: { id: NavViewType; label: string }[] = [
+  { id: "all-teachers", label: "All Teachers" },
+  { id: "teacher-details", label: "Teacher Details" },
+  { id: "add-teacher", label: "Add Teacher" },
+  { id: "teacher-payment", label: "Payment" },
+];
+
+const otherNavItems = [
   { id: "parents-nav", label: "Parents", icon: faUsers, hasSubmenu: true },
   { id: "library", label: "Library", icon: faBook, hasSubmenu: true },
   { id: "account", label: "Account", icon: faFileInvoiceDollar, hasSubmenu: true },
@@ -92,9 +102,15 @@ export default function Sidebar({
     currentView === "student-details" ||
     currentView === "admission-form" ||
     currentView === "student-promotion";
+  const isTeachersSection =
+    currentView === "all-teachers" ||
+    currentView === "teacher-details" ||
+    currentView === "add-teacher" ||
+    currentView === "teacher-payment";
 
   const [isDashboardOpen, setIsDashboardOpen] = useState(isDashboardSection);
   const [isStudentsOpen, setIsStudentsOpen] = useState(isStudentsSection);
+  const [isTeachersOpen, setIsTeachersOpen] = useState(isTeachersSection);
 
   return (
     <>
@@ -108,11 +124,11 @@ export default function Sidebar({
       )}
 
       <aside
-        className={`fixed top-0 left-0 bottom-0 z-40 w-64 bg-sidebar text-[#a5a5a5] flex flex-col h-full shrink-0 transition-transform duration-300 ease-in-out lg:translate-x-0 ${
+        className={`fixed top-0 left-0 bottom-0 z-40 w-64 bg-sidebar text-[#a5a5a5] flex flex-col h-full shrink-0 transition-transform duration-300 ease-in-out ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        {/* Brand Header */}
+        {/* Brand Header with Hamburger Toggle */}
         <div className="h-16 flex items-center justify-between px-6 bg-brand text-white shrink-0">
           <Link
             href="/"
@@ -123,8 +139,8 @@ export default function Sidebar({
           </Link>
           <button
             onClick={onToggle}
-            aria-label="Toggle navigation menu"
-            className="text-white hover:text-white/80 p-1.5 rounded focus:outline-none focus:ring-2 focus:ring-white/30"
+            aria-label="Toggle navigation sidebar"
+            className="text-white hover:text-white/80 p-1.5 rounded focus:outline-none focus:ring-2 focus:ring-white/30 transition-transform active:scale-95"
           >
             <FontAwesomeIcon icon={faBars} className="text-xl" />
           </button>
@@ -212,7 +228,7 @@ export default function Sidebar({
                 />
               </button>
 
-              {/* Students Submenu: All Students, Student Details, Admission Form, Student Promotion */}
+              {/* Students Submenu */}
               {isStudentsOpen && (
                 <div className="bg-[#031f3f] py-1.5 space-y-0.5">
                   {studentsSubItems.map((subItem) => {
@@ -241,8 +257,62 @@ export default function Sidebar({
               )}
             </div>
 
-            {/* 3. Remaining Nav Items */}
-            {remainingNavItems.map((item) => (
+            {/* 3. Teachers Accordion Item */}
+            <div>
+              <button
+                onClick={() => setIsTeachersOpen(!isTeachersOpen)}
+                className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all ${
+                  isTeachersSection
+                    ? "bg-sidebar-hover text-white border-brand font-semibold"
+                    : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <span className="w-5 flex justify-center text-center">
+                    <FontAwesomeIcon
+                      icon={faChalkboardUser}
+                      className={`text-base ${isTeachersSection ? "text-brand" : ""}`}
+                    />
+                  </span>
+                  <span>Teachers</span>
+                </div>
+                <FontAwesomeIcon
+                  icon={isTeachersOpen ? faAngleDown : faChevronRight}
+                  className="text-xs opacity-70"
+                />
+              </button>
+
+              {/* Teachers Submenu */}
+              {isTeachersOpen && (
+                <div className="bg-[#031f3f] py-1.5 space-y-0.5">
+                  {teachersSubItems.map((subItem) => {
+                    const isActive = currentView === subItem.id;
+                    return (
+                      <button
+                        key={subItem.id}
+                        onClick={() => onSelectView(subItem.id)}
+                        className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
+                          isActive
+                            ? "text-brand font-bold"
+                            : "text-[#8a9bb5] hover:text-white"
+                        }`}
+                      >
+                        <FontAwesomeIcon
+                          icon={faChevronRight}
+                          className={`text-[9px] transition-transform ${
+                            isActive ? "text-brand opacity-100" : "opacity-40"
+                          }`}
+                        />
+                        <span>{subItem.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* 4. Other Navigation Items */}
+            {otherNavItems.map((item) => (
               <button
                 key={item.id}
                 className="w-full flex items-center justify-between px-6 py-3 border-l-4 border-transparent text-sm font-medium text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover hover:border-brand transition-all text-left"

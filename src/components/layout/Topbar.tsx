@@ -31,7 +31,7 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
         <button
           onClick={onToggleSidebar}
           aria-label="Toggle sidebar menu"
-          className="lg:hidden p-2 text-gray-600 hover:text-gray-900 rounded-md focus:outline-none"
+          className="p-2 text-gray-600 hover:text-gray-900 rounded-md focus:outline-none hover:bg-gray-100 transition-colors"
         >
           <FontAwesomeIcon icon={faBars} className="text-lg" />
         </button>
