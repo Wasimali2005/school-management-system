@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 50" fill="none">
+  <g fill="#ffffff">
+    <!-- Graduation Cap Icon -->
+    <path d="M25 8 L3 20 L25 32 L44 21.64 V33 H48 V19.45 L25 8 Z" fill="#ffffff" />
+    <path d="M12 26.5 V34 C12 39.5 17.8 44 25 44 C32.2 44 38 39.5 38 34 V26.5 L25 33.6 L12 26.5 Z" fill="#ffffff" />
+    <!-- AKKHOR Text -->
+    <text x="60" y="34" font-family="'Hanken Grotesk', 'Inter', sans-serif" font-size="26" font-weight="800" letter-spacing="2" fill="#ffffff">AKKHOR</text>
+  </g>
+</svg>
