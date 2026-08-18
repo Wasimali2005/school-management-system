@@ -7,37 +7,37 @@ import { faEllipsis } from "@fortawesome/free-solid-svg-icons";
 const notices = [
   {
     id: "notice-1",
-    date: "16 June, 2019",
-    title: "Great School manag mene esom text of the printing.",
-    author: "Jennyfar Lopez",
-    timeAgo: "5 min ago",
+    date: "16 August, 2026",
+    title: "Mid-Term Examination date sheet for all classes has been published online.",
+    author: "Prof. Tariq Mehmood (Principal)",
+    timeAgo: "10 min ago",
     badgeColor: "bg-green-400",
     dotColor: "bg-green-400",
   },
   {
     id: "notice-2",
-    date: "16 June, 2019",
-    title: "Great School manag printing.",
-    author: "Jennyfar Lopez",
-    timeAgo: "5 min ago",
+    date: "14 August, 2026",
+    title: "Independence Day celebrations and student speech competition in the main auditorium.",
+    author: "Fatima Zahra (Event Coordinator)",
+    timeAgo: "2 hours ago",
     badgeColor: "bg-yellow-400",
     dotColor: "bg-yellow-400",
   },
   {
     id: "notice-3",
-    date: "16 June, 2019",
-    title: "Great School manag meneesom.",
-    author: "Jennyfar Lopez",
-    timeAgo: "5 min ago",
+    date: "10 August, 2026",
+    title: "Parent-Teacher Meeting (PTM) scheduled for this Saturday to review academic results.",
+    author: "Admin Office",
+    timeAgo: "1 day ago",
     badgeColor: "bg-pink-500",
     dotColor: "bg-pink-500",
   },
   {
     id: "notice-4",
-    date: "12 June, 2019",
-    title: "Annual Sports and Cultural Fest scheduled for next month.",
-    author: "Admin Staff",
-    timeAgo: "2 days ago",
+    date: "05 August, 2026",
+    title: "Annual Sports Week registrations are now open for Cricket, Football, and Badminton.",
+    author: "Coach Hamza Malik (Sports Dept)",
+    timeAgo: "3 days ago",
     badgeColor: "bg-blue-500",
     dotColor: "bg-blue-500",
   },
@@ -80,7 +80,7 @@ export default function NoticeBoard() {
 
             {/* Author & Timestamp */}
             <div className="text-xs text-gray-400 font-normal">
-              {notice.author} / {notice.timeAgo}
+              {notice.author} • {notice.timeAgo}
             </div>
           </div>
         ))}

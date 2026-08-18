@@ -11,28 +11,28 @@ import {
   faGraduationCap,
   faFileInvoiceDollar,
 } from "@fortawesome/free-solid-svg-icons";
-import { faClipboard, faBell } from "@fortawesome/free-regular-svg-icons";
+import { faClipboard } from "@fortawesome/free-regular-svg-icons";
 
 const expensesData = [
-  { id: "#0021", expense: "Exam Fees", amount: "$150.00", status: "Paid", email: "akkhorschool@gmail.com", date: "22/02/2019" },
-  { id: "#0022", expense: "Semester Fees", amount: "$350.00", status: "Due", email: "akkhorschool@gmail.com", date: "22/02/2019" },
-  { id: "#0023", expense: "Exam Fees", amount: "$150.00", status: "Paid", email: "akkhorschool@gmail.com", date: "22/02/2019" },
-  { id: "#0024", expense: "Exam Fees", amount: "$150.00", status: "Due", email: "akkhorschool@gmail.com", date: "22/02/2019" },
-  { id: "#0025", expense: "Exam Fees", amount: "$150.00", status: "Paid", email: "akkhorschool@gmail.com", date: "22/02/2019" },
-  { id: "#0026", expense: "Semester Fees", amount: "$350.00", status: "Due", email: "akkhorschool@gmail.com", date: "22/02/2019" },
-  { id: "#0027", expense: "Exam Fees", amount: "$150.00", status: "Paid", email: "akkhorschool@gmail.com", date: "22/02/2019" },
+  { id: "#INV-1021", expense: "Monthly Tuition Fee", amount: "$150.00", status: "Paid", email: "accounts@akkhorschool.edu.pk", date: "10/08/2026" },
+  { id: "#INV-1022", expense: "First Semester Exam Fee", amount: "$350.00", status: "Due", email: "accounts@akkhorschool.edu.pk", date: "12/08/2026" },
+  { id: "#INV-1023", expense: "School Transport Service", amount: "$80.00", status: "Paid", email: "transport@akkhorschool.edu.pk", date: "05/08/2026" },
+  { id: "#INV-1024", expense: "Science Lab Practical Fee", amount: "$120.00", status: "Due", email: "accounts@akkhorschool.edu.pk", date: "15/08/2026" },
+  { id: "#INV-1025", expense: "Library & Sports Fund", amount: "$50.00", status: "Paid", email: "accounts@akkhorschool.edu.pk", date: "01/08/2026" },
+  { id: "#INV-1026", expense: "Annual Magazine & Uniform", amount: "$180.00", status: "Due", email: "accounts@akkhorschool.edu.pk", date: "18/08/2026" },
+  { id: "#INV-1027", expense: "Computer Lab Maintenance", amount: "$60.00", status: "Paid", email: "accounts@akkhorschool.edu.pk", date: "02/08/2026" },
 ];
 
 const examResultsData = [
-  { id: "#0021", examName: "Class Test", subject: "English", classNum: "2", roll: "#0045", grade: "A" },
-  { id: "#0022", examName: "Class Test", subject: "English", classNum: "1", roll: "#0025", grade: "A" },
-  { id: "#0023", examName: "Class Test", subject: "Drawing", classNum: "2", roll: "#0045", grade: "A" },
-  { id: "#0024", examName: "Class Test", subject: "English", classNum: "1", roll: "#0048", grade: "A" },
-  { id: "#0025", examName: "Class Test", subject: "Chemistry", classNum: "5", roll: "#0030", grade: "A" },
-  { id: "#0026", examName: "Class Test", subject: "Bangla", classNum: "4", roll: "#0035", grade: "D" },
-  { id: "#0027", examName: "Class Test", subject: "Drawing", classNum: "2", roll: "#0045", grade: "C" },
-  { id: "#0028", examName: "Class Test", subject: "English", classNum: "4", roll: "#0048", grade: "B" },
-  { id: "#0029", examName: "First Semester", subject: "English", classNum: "2", roll: "#0045", grade: "A" },
+  { id: "#RES-01", examName: "Monthly Assessment", subject: "Physics", classNum: "11th", roll: "10005", grade: "A+" },
+  { id: "#RES-02", examName: "Monthly Assessment", subject: "Chemistry", classNum: "11th", roll: "10005", grade: "A+" },
+  { id: "#RES-03", examName: "Monthly Assessment", subject: "Biology", classNum: "11th", roll: "10005", grade: "A+" },
+  { id: "#RES-04", examName: "Monthly Assessment", subject: "Mathematics", classNum: "9th", roll: "10205", grade: "A" },
+  { id: "#RES-05", examName: "Monthly Assessment", subject: "Computer Science", classNum: "9th", roll: "10205", grade: "A+" },
+  { id: "#RES-06", examName: "Monthly Assessment", subject: "English Literature", classNum: "11th", roll: "10005", grade: "A" },
+  { id: "#RES-07", examName: "Monthly Assessment", subject: "Urdu Grammar", classNum: "9th", roll: "10205", grade: "A" },
+  { id: "#RES-08", examName: "Monthly Assessment", subject: "Pakistan Studies", classNum: "9th", roll: "10205", grade: "A" },
+  { id: "#RES-09", examName: "First Semester Exam", subject: "General Science", classNum: "9th", roll: "10205", grade: "A+" },
 ];
 
 export default function ParentsDashboard() {
@@ -60,14 +60,14 @@ export default function ParentsDashboard() {
       {/* Page Title & Breadcrumbs */}
       <div>
         <h1 className="text-2xl font-bold text-gray-800 mb-1 tracking-tight">
-          Admin Dashboard
+          Parents Portal
         </h1>
         <nav aria-label="Breadcrumb" className="text-sm text-gray-500 flex items-center gap-2">
           <Link href="/" className="hover:text-brand transition-colors">
             Home
           </Link>
           <FontAwesomeIcon icon={faAngleRight} className="text-[10px] text-gray-400" />
-          <span className="text-brand font-medium">Parents</span>
+          <span className="text-brand font-medium">Parents Dashboard</span>
         </nav>
       </div>
 
@@ -79,8 +79,8 @@ export default function ParentsDashboard() {
             <FontAwesomeIcon icon={faFileInvoiceDollar} />
           </div>
           <div>
-            <div className="text-xs text-gray-400 font-medium mb-1">Due Fees</div>
-            <div className="text-2xl font-bold text-gray-800">$4503</div>
+            <div className="text-xs text-gray-400 font-medium mb-1">Due School Fees</div>
+            <div className="text-2xl font-bold text-gray-800">$650</div>
           </div>
         </div>
 
@@ -90,7 +90,7 @@ export default function ParentsDashboard() {
             <FontAwesomeIcon icon={faClipboard} />
           </div>
           <div>
-            <div className="text-xs text-gray-400 font-medium mb-1">Notifications</div>
+            <div className="text-xs text-gray-400 font-medium mb-1">School Notices</div>
             <div className="text-2xl font-bold text-gray-800">12</div>
           </div>
         </div>
@@ -101,7 +101,7 @@ export default function ParentsDashboard() {
             <FontAwesomeIcon icon={faGraduationCap} />
           </div>
           <div>
-            <div className="text-xs text-gray-400 font-medium mb-1">Result</div>
+            <div className="text-xs text-gray-400 font-medium mb-1">Passed Exams</div>
             <div className="text-2xl font-bold text-gray-800">16</div>
           </div>
         </div>
@@ -112,8 +112,8 @@ export default function ParentsDashboard() {
             <FontAwesomeIcon icon={faMoneyBillWave} />
           </div>
           <div>
-            <div className="text-xs text-gray-400 font-medium mb-1">Expenses</div>
-            <div className="text-2xl font-bold text-gray-800">$193000</div>
+            <div className="text-xs text-gray-400 font-medium mb-1">Total Fee Paid</div>
+            <div className="text-2xl font-bold text-gray-800">$4,850</div>
           </div>
         </div>
       </div>
@@ -121,54 +121,54 @@ export default function ParentsDashboard() {
       {/* My Kids Card */}
       <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-100/60">
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-xl font-bold text-gray-800">My Kids</h2>
+          <h2 className="text-xl font-bold text-gray-800">Enrolled Children</h2>
           <button aria-label="Options" className="text-gray-400 hover:text-gray-600 p-1">
             <FontAwesomeIcon icon={faEllipsis} />
           </button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Kid 1: Jessia Rose */}
+          {/* Kid 1: Ayesha Khan */}
           <div className="flex flex-col sm:flex-row items-start gap-6 p-4 rounded-lg bg-gray-50/50 border border-gray-100">
             <div className="w-20 h-20 rounded-full overflow-hidden shrink-0 border-2 border-white shadow-sm ring-1 ring-cyan-100 bg-[#4dd0e1]/20">
               <Image
                 src="/images/avatars/student-female.svg"
-                alt="Jessia Rose"
+                alt="Ayesha Khan"
                 width={80}
                 height={80}
                 className="w-full h-full object-cover"
               />
             </div>
             <div className="space-y-1.5 text-sm flex-1">
-              <div className="flex justify-between"><span className="text-gray-400">Name:</span> <span className="font-semibold text-gray-800">Jessia Rose</span></div>
+              <div className="flex justify-between"><span className="text-gray-400">Student Name:</span> <span className="font-semibold text-gray-800">Ayesha Khan</span></div>
               <div className="flex justify-between"><span className="text-gray-400">Gender:</span> <span className="font-medium text-gray-700">Female</span></div>
-              <div className="flex justify-between"><span className="text-gray-400">Class:</span> <span className="font-medium text-gray-700">2</span></div>
-              <div className="flex justify-between"><span className="text-gray-400">Roll:</span> <span className="font-medium text-gray-700">#2225</span></div>
-              <div className="flex justify-between"><span className="text-gray-400">Section:</span> <span className="font-medium text-gray-700">A</span></div>
-              <div className="flex justify-between"><span className="text-gray-400">Admission Id:</span> <span className="font-medium text-gray-700">#0021</span></div>
-              <div className="flex justify-between"><span className="text-gray-400">Admission Date:</span> <span className="font-medium text-gray-700">07.08.2017</span></div>
+              <div className="flex justify-between"><span className="text-gray-400">Class / Grade:</span> <span className="font-medium text-gray-700">11th (Pre-Medical)</span></div>
+              <div className="flex justify-between"><span className="text-gray-400">Roll Number:</span> <span className="font-medium text-gray-700">10005</span></div>
+              <div className="flex justify-between"><span className="text-gray-400">Section:</span> <span className="font-medium text-gray-700">A (Jinnah)</span></div>
+              <div className="flex justify-between"><span className="text-gray-400">Student ID:</span> <span className="font-medium text-gray-700">#AK-2024-021</span></div>
+              <div className="flex justify-between"><span className="text-gray-400">Admission Date:</span> <span className="font-medium text-gray-700">10.08.2024</span></div>
             </div>
           </div>
 
-          {/* Kid 2: Jack Steve */}
+          {/* Kid 2: Muhammad Ali */}
           <div className="flex flex-col sm:flex-row items-start gap-6 p-4 rounded-lg bg-gray-50/50 border border-gray-100">
             <div className="w-20 h-20 rounded-full overflow-hidden shrink-0 border-2 border-white shadow-sm ring-1 ring-cyan-100 bg-[#4dd0e1]/20">
               <Image
                 src="/images/avatars/student-male.svg"
-                alt="Jack Steve"
+                alt="Muhammad Ali"
                 width={80}
                 height={80}
                 className="w-full h-full object-cover"
               />
             </div>
             <div className="space-y-1.5 text-sm flex-1">
-              <div className="flex justify-between"><span className="text-gray-400">Name:</span> <span className="font-semibold text-gray-800">Jack Steve</span></div>
+              <div className="flex justify-between"><span className="text-gray-400">Student Name:</span> <span className="font-semibold text-gray-800">Muhammad Ali</span></div>
               <div className="flex justify-between"><span className="text-gray-400">Gender:</span> <span className="font-medium text-gray-700">Male</span></div>
-              <div className="flex justify-between"><span className="text-gray-400">Class:</span> <span className="font-medium text-gray-700">3</span></div>
-              <div className="flex justify-between"><span className="text-gray-400">Roll:</span> <span className="font-medium text-gray-700">#2205</span></div>
-              <div className="flex justify-between"><span className="text-gray-400">Section:</span> <span className="font-medium text-gray-700">A</span></div>
-              <div className="flex justify-between"><span className="text-gray-400">Admission Id:</span> <span className="font-medium text-gray-700">#0045</span></div>
-              <div className="flex justify-between"><span className="text-gray-400">Admission Date:</span> <span className="font-medium text-gray-700">07.08.2017</span></div>
+              <div className="flex justify-between"><span className="text-gray-400">Class / Grade:</span> <span className="font-medium text-gray-700">9th (Computer Science)</span></div>
+              <div className="flex justify-between"><span className="text-gray-400">Roll Number:</span> <span className="font-medium text-gray-700">10205</span></div>
+              <div className="flex justify-between"><span className="text-gray-400">Section:</span> <span className="font-medium text-gray-700">B (Iqbal)</span></div>
+              <div className="flex justify-between"><span className="text-gray-400">Student ID:</span> <span className="font-medium text-gray-700">#AK-2025-045</span></div>
+              <div className="flex justify-between"><span className="text-gray-400">Admission Date:</span> <span className="font-medium text-gray-700">12.08.2025</span></div>
             </div>
           </div>
         </div>
@@ -177,7 +177,7 @@ export default function ParentsDashboard() {
       {/* All Expenses Table */}
       <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-100/60">
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-xl font-bold text-gray-800">All Expenses</h2>
+          <h2 className="text-xl font-bold text-gray-800">Fee Invoices & Payments</h2>
           <button aria-label="Options" className="text-gray-400 hover:text-gray-600 p-1">
             <FontAwesomeIcon icon={faEllipsis} />
           </button>
@@ -187,12 +187,12 @@ export default function ParentsDashboard() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
           <input
             type="text"
-            placeholder="Search by Exam ..."
+            placeholder="Search invoice number..."
             className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded text-sm placeholder-gray-400 focus:outline-none focus:border-brand"
           />
           <input
             type="text"
-            placeholder="Search by Subject ..."
+            placeholder="Search by fee type..."
             className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded text-sm placeholder-gray-400 focus:outline-none focus:border-brand"
           />
           <input
@@ -218,12 +218,12 @@ export default function ParentsDashboard() {
                     className="rounded text-brand focus:ring-brand"
                   />
                 </th>
-                <th className="py-3 px-3">ID</th>
-                <th className="py-3 px-3">Expense</th>
+                <th className="py-3 px-3">Invoice ID</th>
+                <th className="py-3 px-3">Fee Type</th>
                 <th className="py-3 px-3">Amount</th>
-                <th className="py-3 px-3">Status</th>
-                <th className="py-3 px-3">E-Mail</th>
-                <th className="py-3 px-3">Date</th>
+                <th className="py-3 px-3">Payment Status</th>
+                <th className="py-3 px-3">Accounts E-Mail</th>
+                <th className="py-3 px-3">Due Date</th>
                 <th className="py-3 px-3 text-right"></th>
               </tr>
             </thead>
@@ -253,7 +253,7 @@ export default function ParentsDashboard() {
                     </td>
                     <td className="py-3.5 px-3 font-semibold text-gray-800">{row.id}</td>
                     <td className="py-3.5 px-3">{row.expense}</td>
-                    <td className="py-3.5 px-3">{row.amount}</td>
+                    <td className="py-3.5 px-3 font-semibold text-gray-800">{row.amount}</td>
                     <td className="py-3.5 px-3">
                       <span
                         className={`px-3 py-1 text-xs font-semibold rounded-full text-white ${
@@ -289,7 +289,7 @@ export default function ParentsDashboard() {
         <div className="lg:col-span-1 bg-white rounded-lg shadow-sm p-6 border border-gray-100/60 flex flex-col justify-between">
           <div>
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl font-bold text-gray-800">Notifications</h2>
+              <h2 className="text-xl font-bold text-gray-800">School Notices</h2>
               <button aria-label="Options" className="text-gray-400 hover:text-gray-600 p-1">
                 <FontAwesomeIcon icon={faEllipsis} />
               </button>
@@ -297,39 +297,30 @@ export default function ParentsDashboard() {
             <div className="space-y-5 overflow-y-auto max-h-[400px] notice-scrollbar pr-2">
               <div className="border-l-2 border-blue-500 pl-4">
                 <span className="inline-block px-3 py-0.5 bg-[#2866ff] text-white text-xs font-semibold rounded-full mb-1.5">
-                  16 June, 2019
+                  16 August, 2026
                 </span>
                 <h4 className="font-bold text-gray-800 text-sm mb-1">
-                  Great School manag mene esom tus eleifend lectus sed maximus mi faucibustnting.
+                  Parent-Teacher Meeting (PTM) for 9th and 11th grade will be held on Saturday from 9 AM to 1 PM.
                 </h4>
-                <div className="text-xs text-gray-400">Jennyfar Lopez / 5 min ago</div>
+                <div className="text-xs text-gray-400">Principal Office • 10 min ago</div>
               </div>
               <div className="border-l-2 border-yellow-400 pl-4">
                 <span className="inline-block px-3 py-0.5 bg-yellow-400 text-white text-xs font-semibold rounded-full mb-1.5">
-                  16 June, 2019
+                  14 August, 2026
                 </span>
                 <h4 className="font-bold text-gray-800 text-sm mb-1">
-                  Great School manag printing.
+                  School transport routes have been updated for the upcoming autumn academic session.
                 </h4>
-                <div className="text-xs text-gray-400">Jennyfar Lopez / 5 min ago</div>
+                <div className="text-xs text-gray-400">Transport Department • 2 hours ago</div>
               </div>
               <div className="border-l-2 border-pink-500 pl-4">
                 <span className="inline-block px-3 py-0.5 bg-pink-500 text-white text-xs font-semibold rounded-full mb-1.5">
-                  16 June, 2019
+                  10 August, 2026
                 </span>
                 <h4 className="font-bold text-gray-800 text-sm mb-1">
-                  Great School manag Nulla rhoncus eleifensed mim us mi faucibus id. Mauris vestibulum non purus lobortisvenearea
+                  Online fee voucher payment gateway is now active on JazzCash, EasyPaisa, and 1Link banks.
                 </h4>
-                <div className="text-xs text-gray-400">Jennyfar Lopez / 5 min ago</div>
-              </div>
-              <div className="border-l-2 border-blue-500 pl-4">
-                <span className="inline-block px-3 py-0.5 bg-[#2866ff] text-white text-xs font-semibold rounded-full mb-1.5">
-                  16 June, 2019
-                </span>
-                <h4 className="font-bold text-gray-800 text-sm mb-1">
-                  Great School manag mene esom text of the printing.
-                </h4>
-                <div className="text-xs text-gray-400">Jennyfar Lopez / 5 min ago</div>
+                <div className="text-xs text-gray-400">Accounts Wing • 1 day ago</div>
               </div>
             </div>
           </div>
@@ -338,7 +329,7 @@ export default function ParentsDashboard() {
         {/* All Exam Results (2 Cols) */}
         <div className="lg:col-span-2 bg-white rounded-lg shadow-sm p-6 border border-gray-100/60">
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-xl font-bold text-gray-800">All Exam Results</h2>
+            <h2 className="text-xl font-bold text-gray-800">Children Academic Performance</h2>
             <button aria-label="Options" className="text-gray-400 hover:text-gray-600 p-1">
               <FontAwesomeIcon icon={faEllipsis} />
             </button>
@@ -348,12 +339,12 @@ export default function ParentsDashboard() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
             <input
               type="text"
-              placeholder="Search by Exam ..."
+              placeholder="Search by exam..."
               className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded text-xs placeholder-gray-400 focus:outline-none focus:border-brand"
             />
             <input
               type="text"
-              placeholder="Search by Subject ..."
+              placeholder="Search by subject..."
               className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded text-xs placeholder-gray-400 focus:outline-none focus:border-brand"
             />
             <button className="w-full py-2 bg-brand hover:bg-brand-dark text-white font-bold rounded text-xs uppercase tracking-wider transition-colors">
@@ -374,10 +365,10 @@ export default function ParentsDashboard() {
                     />
                   </th>
                   <th className="py-2.5 px-2">ID</th>
-                  <th className="py-2.5 px-2">Exam Name</th>
+                  <th className="py-2.5 px-2">Exam Title</th>
                   <th className="py-2.5 px-2">Subject</th>
                   <th className="py-2.5 px-2">Class</th>
-                  <th className="py-2.5 px-2">Roll</th>
+                  <th className="py-2.5 px-2">Roll No</th>
                   <th className="py-2.5 px-2">Grade</th>
                 </tr>
               </thead>
@@ -403,7 +394,7 @@ export default function ParentsDashboard() {
                     <td className="py-2.5 px-2">{row.subject}</td>
                     <td className="py-2.5 px-2">{row.classNum}</td>
                     <td className="py-2.5 px-2">{row.roll}</td>
-                    <td className="py-2.5 px-2 font-semibold">{row.grade}</td>
+                    <td className="py-2.5 px-2 font-semibold text-blue-600">{row.grade}</td>
                   </tr>
                 ))}
               </tbody>

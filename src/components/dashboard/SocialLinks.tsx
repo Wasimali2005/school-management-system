@@ -14,7 +14,7 @@ import { siteConfig } from "@/lib/siteConfig";
 const socialCards = [
   {
     id: "facebook",
-    label: "Like us on facebook",
+    label: "Follow on Facebook",
     count: "30,000",
     bgClass: "bg-[#5b72a9]",
     icon: faFacebookF,
@@ -22,7 +22,7 @@ const socialCards = [
   },
   {
     id: "twitter",
-    label: "Follow us on twitter",
+    label: "Follow on Twitter (X)",
     count: "1,11,000",
     bgClass: "bg-[#48b0f7]",
     icon: faTwitter,
@@ -30,7 +30,7 @@ const socialCards = [
   },
   {
     id: "googleplus",
-    label: "Follow us on googleplus",
+    label: "Follow on Google",
     count: "19,000",
     bgClass: "bg-[#f03b30]",
     icon: faGooglePlusG,
@@ -38,7 +38,7 @@ const socialCards = [
   },
   {
     id: "linkedin",
-    label: "Follow us on linked",
+    label: "Connect on LinkedIn",
     count: "45,000",
     bgClass: "bg-[#0077b5]",
     icon: faLinkedinIn,

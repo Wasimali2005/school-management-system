@@ -10,9 +10,8 @@ import {
   faCalendarDays,
   faPercent,
   faAngleLeft,
-  faCheck,
 } from "@fortawesome/free-solid-svg-icons";
-import { faClipboard, faBell } from "@fortawesome/free-regular-svg-icons";
+import { faClipboard } from "@fortawesome/free-regular-svg-icons";
 import {
   Chart as ChartJS,
   ArcElement,
@@ -26,15 +25,15 @@ import { Doughnut } from "react-chartjs-2";
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 const examResultsData = [
-  { id: "#0021", examName: "Class Test", subject: "English", grade: "A", percent: "99.00 > 100", date: "22/02/2019" },
-  { id: "#0022", examName: "Class Test", subject: "English", grade: "A", percent: "99.00 > 100", date: "22/02/2019" },
-  { id: "#0023", examName: "Class Test", subject: "Chemistry", grade: "A", percent: "99.00 > 100", date: "22/02/2019" },
-  { id: "#0024", examName: "Class Test", subject: "English", grade: "A", percent: "99.00 > 100", date: "22/02/2019" },
-  { id: "#0025", examName: "Class Test", subject: "Chemistry", grade: "A", percent: "99.00 > 100", date: "22/02/2019" },
-  { id: "#0026", examName: "Class Test", subject: "Chemistry", grade: "C", percent: "70.00 > 100", date: "22/02/2019" },
-  { id: "#0027", examName: "Class Test", subject: "English", grade: "C", percent: "70.00 > 100", date: "22/02/2019" },
-  { id: "#0028", examName: "Class Test", subject: "English", grade: "B", percent: "85.00 > 100", date: "22/02/2019" },
-  { id: "#0029", examName: "Final Semester", subject: "English", grade: "A", percent: "94.00 > 100", date: "22/02/2019" },
+  { id: "#0021", examName: "Monthly Assessment", subject: "Physics", grade: "A+", percent: "98.00 / 100", date: "15/08/2026" },
+  { id: "#0022", examName: "Monthly Assessment", subject: "Chemistry", grade: "A+", percent: "96.00 / 100", date: "15/08/2026" },
+  { id: "#0023", examName: "Monthly Assessment", subject: "Biology", grade: "A+", percent: "99.00 / 100", date: "16/08/2026" },
+  { id: "#0024", examName: "Monthly Assessment", subject: "English", grade: "A", percent: "92.00 / 100", date: "17/08/2026" },
+  { id: "#0025", examName: "Monthly Assessment", subject: "Urdu", grade: "A+", percent: "95.00 / 100", date: "18/08/2026" },
+  { id: "#0026", examName: "Monthly Assessment", subject: "Islamic Studies", grade: "A+", percent: "97.00 / 100", date: "19/08/2026" },
+  { id: "#0027", examName: "Class Test", subject: "Mathematics", grade: "A", percent: "89.00 / 100", date: "10/08/2026" },
+  { id: "#0028", examName: "Class Test", subject: "Computer Science", grade: "A+", percent: "94.00 / 100", date: "08/08/2026" },
+  { id: "#0029", examName: "First Semester", subject: "Pre-Medical Sciences", grade: "A+", percent: "95.50 / 100", date: "15/06/2026" },
 ];
 
 export default function StudentDashboard() {
@@ -60,12 +59,11 @@ export default function StudentDashboard() {
     }
   };
 
-  // Attendance Chart Data (Present 75.3%, Absent 24.7%)
   const attendanceChartData: ChartData<"doughnut"> = {
     labels: ["Present", "Absent"],
     datasets: [
       {
-        data: [75.3, 24.7],
+        data: [88.5, 11.5],
         backgroundColor: ["#2866ff", "#ff9d01"],
         borderWidth: 0,
         hoverOffset: 4,
@@ -92,21 +90,21 @@ export default function StudentDashboard() {
       {/* Page Title & Breadcrumbs */}
       <div>
         <h1 className="text-2xl font-bold text-gray-800 mb-1 tracking-tight">
-          Admin Dashboard
+          Student Portal
         </h1>
         <nav aria-label="Breadcrumb" className="text-sm text-gray-500 flex items-center gap-2">
           <Link href="/" className="hover:text-brand transition-colors">
             Home
           </Link>
           <FontAwesomeIcon icon={faAngleRight} className="text-[10px] text-gray-400" />
-          <span className="text-brand font-medium">Student</span>
+          <span className="text-brand font-medium">Student Dashboard</span>
         </nav>
       </div>
 
       {/* About Me Card */}
       <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-100/60">
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-xl font-bold text-gray-800">About Me</h2>
+          <h2 className="text-xl font-bold text-gray-800">Student Profile</h2>
           <button aria-label="Options" className="text-gray-400 hover:text-gray-600 p-1">
             <FontAwesomeIcon icon={faEllipsis} />
           </button>
@@ -117,16 +115,16 @@ export default function StudentDashboard() {
           <div className="w-20 h-20 rounded-full overflow-hidden shrink-0 border-2 border-white shadow-sm ring-1 ring-cyan-100 bg-[#4dd0e1]/20">
             <Image
               src="/images/avatars/student-female.svg"
-              alt="Jessia Rose"
+              alt="Ayesha Khan"
               width={80}
               height={80}
               className="w-full h-full object-cover"
             />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-gray-800 mb-1">Jessia Rose</h3>
+            <h3 className="text-lg font-bold text-gray-800 mb-1">Ayesha Khan</h3>
             <p className="text-sm text-gray-500 max-w-2xl leading-relaxed">
-              Aliquam erat volutpat. Curabiene notis massa sedde lacustioen so sale word moun talery.
+              Dedicated Pre-Medical student committed to science, biology, and maintaining top academic performance in all college examinations.
             </p>
           </div>
         </div>
@@ -136,8 +134,8 @@ export default function StudentDashboard() {
           {/* Column 1 */}
           <div className="space-y-3.5">
             <div className="flex justify-between sm:justify-start">
-              <span className="w-40 text-gray-400 font-normal">Name:</span>
-              <span className="font-semibold text-gray-800">Jessia Rose</span>
+              <span className="w-40 text-gray-400 font-normal">Full Name:</span>
+              <span className="font-semibold text-gray-800">Ayesha Khan</span>
             </div>
             <div className="flex justify-between sm:justify-start">
               <span className="w-40 text-gray-400 font-normal">Gender:</span>
@@ -145,15 +143,15 @@ export default function StudentDashboard() {
             </div>
             <div className="flex justify-between sm:justify-start">
               <span className="w-40 text-gray-400 font-normal">Father Name:</span>
-              <span className="font-semibold text-gray-800">Fahirn Rehman</span>
+              <span className="font-semibold text-gray-800">Tariq Mehmood</span>
             </div>
             <div className="flex justify-between sm:justify-start">
               <span className="w-40 text-gray-400 font-normal">Mother Name:</span>
-              <span className="font-semibold text-gray-800">Jannatul Kows</span>
+              <span className="font-semibold text-gray-800">Rashida Bibi</span>
             </div>
             <div className="flex justify-between sm:justify-start">
               <span className="w-40 text-gray-400 font-normal">Date Of Birth:</span>
-              <span className="font-semibold text-gray-800">07.08.2006</span>
+              <span className="font-semibold text-gray-800">07.08.2008</span>
             </div>
             <div className="flex justify-between sm:justify-start">
               <span className="w-40 text-gray-400 font-normal">Religion:</span>
@@ -161,39 +159,39 @@ export default function StudentDashboard() {
             </div>
             <div className="flex justify-between sm:justify-start">
               <span className="w-40 text-gray-400 font-normal">Father Occupation:</span>
-              <span className="font-semibold text-gray-800">Graphic Designer</span>
+              <span className="font-semibold text-gray-800">Software Engineer</span>
             </div>
           </div>
 
           {/* Column 2 */}
           <div className="space-y-3.5">
             <div className="flex justify-between sm:justify-start">
-              <span className="w-40 text-gray-400 font-normal">E-Mail:</span>
-              <span className="font-semibold text-gray-800">jessiarose@gmail.com</span>
+              <span className="w-40 text-gray-400 font-normal">E-Mail Address:</span>
+              <span className="font-semibold text-gray-800">ayesha.khan@gmail.com</span>
             </div>
             <div className="flex justify-between sm:justify-start">
               <span className="w-40 text-gray-400 font-normal">Admission Date:</span>
-              <span className="font-semibold text-gray-800">05.01.2019</span>
+              <span className="font-semibold text-gray-800">10.08.2024</span>
             </div>
             <div className="flex justify-between sm:justify-start">
-              <span className="w-40 text-gray-400 font-normal">Class:</span>
-              <span className="font-semibold text-gray-800">2</span>
+              <span className="w-40 text-gray-400 font-normal">Class / Program:</span>
+              <span className="font-semibold text-gray-800">11th Grade (Pre-Medical)</span>
             </div>
             <div className="flex justify-between sm:justify-start">
               <span className="w-40 text-gray-400 font-normal">Section:</span>
-              <span className="font-semibold text-gray-800">Pink</span>
+              <span className="font-semibold text-gray-800">Section A (Jinnah)</span>
             </div>
             <div className="flex justify-between sm:justify-start">
-              <span className="w-40 text-gray-400 font-normal">Roll:</span>
+              <span className="w-40 text-gray-400 font-normal">Roll Number:</span>
               <span className="font-semibold text-gray-800">10005</span>
             </div>
             <div className="flex justify-between sm:justify-start">
-              <span className="w-40 text-gray-400 font-normal">Address:</span>
-              <span className="font-semibold text-gray-800">House #10, Road #6, Australia</span>
+              <span className="w-40 text-gray-400 font-normal">Home Address:</span>
+              <span className="font-semibold text-gray-800">House #14, Street 5, Sector F-8/2, Islamabad</span>
             </div>
             <div className="flex justify-between sm:justify-start">
-              <span className="w-40 text-gray-400 font-normal">Phone:</span>
-              <span className="font-semibold text-gray-800">+ 61 9856416</span>
+              <span className="w-40 text-gray-400 font-normal">Contact Phone:</span>
+              <span className="font-semibold text-gray-800">+92 300 9856416</span>
             </div>
           </div>
         </div>
@@ -207,7 +205,7 @@ export default function StudentDashboard() {
             <FontAwesomeIcon icon={faClipboard} />
           </div>
           <div>
-            <div className="text-xs text-gray-400 font-medium mb-1">Notification</div>
+            <div className="text-xs text-gray-400 font-medium mb-1">Unread Notices</div>
             <div className="text-2xl font-bold text-gray-800">6</div>
           </div>
         </div>
@@ -218,7 +216,7 @@ export default function StudentDashboard() {
             <FontAwesomeIcon icon={faCalendarDays} />
           </div>
           <div>
-            <div className="text-xs text-gray-400 font-medium mb-1">Events</div>
+            <div className="text-xs text-gray-400 font-medium mb-1">Upcoming Events</div>
             <div className="text-2xl font-bold text-gray-800">3</div>
           </div>
         </div>
@@ -229,8 +227,8 @@ export default function StudentDashboard() {
             <FontAwesomeIcon icon={faPercent} />
           </div>
           <div>
-            <div className="text-xs text-gray-400 font-medium mb-1">Attendance</div>
-            <div className="text-2xl font-bold text-gray-800">47%</div>
+            <div className="text-xs text-gray-400 font-medium mb-1">Attendance Rate</div>
+            <div className="text-2xl font-bold text-gray-800">88.5%</div>
           </div>
         </div>
       </div>
@@ -238,7 +236,7 @@ export default function StudentDashboard() {
       {/* All Exam Results Table */}
       <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-100/60">
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-xl font-bold text-gray-800">All Exam Results</h2>
+          <h2 className="text-xl font-bold text-gray-800">Examination Results & Grades</h2>
           <button aria-label="Options" className="text-gray-400 hover:text-gray-600 p-1">
             <FontAwesomeIcon icon={faEllipsis} />
           </button>
@@ -248,14 +246,14 @@ export default function StudentDashboard() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
           <input
             type="text"
-            placeholder="Search by Exam ..."
+            placeholder="Search by Exam Name..."
             value={searchExam}
             onChange={(e) => setSearchExam(e.target.value)}
             className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded text-sm placeholder-gray-400 focus:outline-none focus:border-brand"
           />
           <input
             type="text"
-            placeholder="Search by Subject ..."
+            placeholder="Search by Subject..."
             value={searchSubject}
             onChange={(e) => setSearchSubject(e.target.value)}
             className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded text-sm placeholder-gray-400 focus:outline-none focus:border-brand"
@@ -285,12 +283,12 @@ export default function StudentDashboard() {
                     className="rounded text-brand focus:ring-brand"
                   />
                 </th>
-                <th className="py-3 px-3">ID</th>
+                <th className="py-3 px-3">Roll ID</th>
                 <th className="py-3 px-3">Exam Name</th>
                 <th className="py-3 px-3">Subject</th>
                 <th className="py-3 px-3">Grade</th>
-                <th className="py-3 px-3">Percent</th>
-                <th className="py-3 px-3">Date</th>
+                <th className="py-3 px-3">Marks Obtained</th>
+                <th className="py-3 px-3">Exam Date</th>
                 <th className="py-3 px-3 text-right"></th>
               </tr>
             </thead>
@@ -314,8 +312,12 @@ export default function StudentDashboard() {
                     </td>
                     <td className="py-3.5 px-3 font-semibold text-gray-800">{row.id}</td>
                     <td className="py-3.5 px-3">{row.examName}</td>
-                    <td className="py-3.5 px-3">{row.subject}</td>
-                    <td className="py-3.5 px-3 font-medium">{row.grade}</td>
+                    <td className="py-3.5 px-3 font-medium">{row.subject}</td>
+                    <td className="py-3.5 px-3">
+                      <span className="px-2.5 py-0.5 bg-blue-50 text-blue-700 rounded-full font-bold text-xs">
+                        {row.grade}
+                      </span>
+                    </td>
                     <td className="py-3.5 px-3">{row.percent}</td>
                     <td className="py-3.5 px-3 text-gray-500">{row.date}</td>
                     <td className="py-3.5 px-3 text-right text-gray-400 hover:text-gray-600 cursor-pointer">
@@ -347,7 +349,7 @@ export default function StudentDashboard() {
         {/* Attendance Doughnut Chart */}
         <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-100/60 flex flex-col justify-between">
           <div className="flex justify-between items-center mb-4">
-            <h2 className="text-xl font-bold text-gray-800">Attendance</h2>
+            <h2 className="text-xl font-bold text-gray-800">Monthly Attendance</h2>
             <button aria-label="Options" className="text-gray-400 hover:text-gray-600 p-1">
               <FontAwesomeIcon icon={faEllipsis} />
             </button>
@@ -361,17 +363,17 @@ export default function StudentDashboard() {
             <div>
               <div className="flex items-center gap-2 text-xs text-gray-500 mb-1">
                 <span className="w-3 h-1 rounded-full bg-blue-600"></span>
-                <span>Present</span>
+                <span>Present Days</span>
               </div>
-              <div className="font-bold text-gray-800 text-base">75.3%</div>
+              <div className="font-bold text-gray-800 text-base">88.5%</div>
             </div>
             <div className="w-px bg-gray-200 h-8"></div>
             <div className="text-right">
               <div className="flex items-center gap-2 text-xs text-gray-500 mb-1 justify-end">
                 <span className="w-3 h-1 rounded-full bg-brand"></span>
-                <span>Absent</span>
+                <span>Leaves / Absent</span>
               </div>
-              <div className="font-bold text-gray-800 text-base">24.7%</div>
+              <div className="font-bold text-gray-800 text-base">11.5%</div>
             </div>
           </div>
         </div>
@@ -379,7 +381,7 @@ export default function StudentDashboard() {
         {/* Event Calendar */}
         <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-100/60 flex flex-col justify-between">
           <div className="flex justify-between items-center mb-4">
-            <h2 className="text-xl font-bold text-gray-800">Event Calender</h2>
+            <h2 className="text-xl font-bold text-gray-800">Academic Calendar</h2>
             <button aria-label="Options" className="text-gray-400 hover:text-gray-600 p-1">
               <FontAwesomeIcon icon={faEllipsis} />
             </button>
@@ -430,7 +432,7 @@ export default function StudentDashboard() {
       {/* Notifications Card */}
       <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-100/60">
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-xl font-bold text-gray-800">Notifications</h2>
+          <h2 className="text-xl font-bold text-gray-800">Important School Notices</h2>
           <button aria-label="Options" className="text-gray-400 hover:text-gray-600 p-1">
             <FontAwesomeIcon icon={faEllipsis} />
           </button>
@@ -438,30 +440,30 @@ export default function StudentDashboard() {
         <div className="space-y-6">
           <div className="border-l-2 border-blue-500 pl-4">
             <span className="inline-block px-3 py-1 bg-[#2866ff] text-white text-xs font-semibold rounded-full mb-2">
-              16 June, 2019
+              16 August, 2026
             </span>
             <h4 className="font-bold text-gray-800 text-sm mb-1">
-              Great School manag mene esom tus eleifend lectus sed maximus mi faucibustnting.
+              Mid-Term examination schedule for Pre-Medical and Pre-Engineering classes has been released.
             </h4>
-            <div className="text-xs text-gray-400">Jennyfar Lopez / 5 min ago</div>
+            <div className="text-xs text-gray-400">Examination Department • 10 min ago</div>
           </div>
           <div className="border-l-2 border-yellow-400 pl-4">
             <span className="inline-block px-3 py-1 bg-yellow-400 text-white text-xs font-semibold rounded-full mb-2">
-              16 June, 2019
+              14 August, 2026
             </span>
             <h4 className="font-bold text-gray-800 text-sm mb-1">
-              Great School manag printing.
+              Special assembly and debate competition on the occasion of Independence Day of Pakistan.
             </h4>
-            <div className="text-xs text-gray-400">Jennyfar Lopez / 5 min ago</div>
+            <div className="text-xs text-gray-400">Student Affairs Wing • 2 hours ago</div>
           </div>
           <div className="border-l-2 border-pink-500 pl-4">
             <span className="inline-block px-3 py-1 bg-pink-500 text-white text-xs font-semibold rounded-full mb-2">
-              16 June, 2019
+              10 August, 2026
             </span>
             <h4 className="font-bold text-gray-800 text-sm mb-1">
-              Great School manag Nulla rhoncus eleifensed mim us mi faucibus id. Mauris vestibulum non purus lobortisvenearea
+              Biology and Chemistry laboratory practical sessions will be held in Lab-02 this Thursday.
             </h4>
-            <div className="text-xs text-gray-400">Jennyfar Lopez / 5 min ago</div>
+            <div className="text-xs text-gray-400">Science Faculty • 1 day ago</div>
           </div>
         </div>
       </div>
