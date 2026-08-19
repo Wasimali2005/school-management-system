@@ -98,3 +98,19 @@ body {
 .notice-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #303f9f;
 }
+
+@keyframes loadingProgress {
+  0% {
+    width: 5%;
+  }
+  50% {
+    width: 65%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-loading-bar {
+  animation: loadingProgress 2s ease-in-out forwards;
+}
