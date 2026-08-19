@@ -50,7 +50,12 @@ export type NavViewType =
   | "add-book"
   | "fees-collection"
   | "expenses-list"
-  | "add-expense";
+  | "add-expense"
+  | "all-classes"
+  | "add-class"
+  | "all-subjects"
+  | "class-routine"
+  | "student-attendance";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -97,11 +102,12 @@ const accountSubItems: { id: NavViewType; label: string }[] = [
   { id: "add-expense", label: "Add Expenses" },
 ];
 
+const classSubItems: { id: NavViewType; label: string }[] = [
+  { id: "all-classes", label: "All Classes" },
+  { id: "add-class", label: "Add New Class" },
+];
+
 const remainingNavItems = [
-  { id: "class", label: "Class", icon: faLandmark, hasSubmenu: true },
-  { id: "subject", label: "Subject", icon: faBookOpen, hasSubmenu: false },
-  { id: "class-routine", label: "Class Routine", icon: faCalendarDays, hasSubmenu: false },
-  { id: "attendance", label: "Attendance", icon: faClipboardUser, hasSubmenu: false },
   { id: "exam", label: "Exam", icon: faFileSignature, hasSubmenu: true },
   { id: "transport", label: "Transport", icon: faBus, hasSubmenu: false },
   { id: "hostel", label: "Hostel", icon: faBuilding, hasSubmenu: false },
@@ -140,6 +146,9 @@ export default function Sidebar({
     currentView === "fees-collection" ||
     currentView === "expenses-list" ||
     currentView === "add-expense";
+  const isClassSection =
+    currentView === "all-classes" ||
+    currentView === "add-class";
 
   const [isDashboardOpen, setIsDashboardOpen] = useState(isDashboardSection);
   const [isStudentsOpen, setIsStudentsOpen] = useState(isStudentsSection);
@@ -147,6 +156,7 @@ export default function Sidebar({
   const [isParentsOpen, setIsParentsOpen] = useState(isParentsSection);
   const [isLibraryOpen, setIsLibraryOpen] = useState(isLibrarySection);
   const [isAccountOpen, setIsAccountOpen] = useState(isAccountSection);
+  const [isClassOpen, setIsClassOpen] = useState(isClassSection);
 
   return (
     <>
@@ -503,7 +513,120 @@ export default function Sidebar({
               )}
             </div>
 
-            {/* 7. Remaining Nav Items */}
+            {/* 7. Class Accordion */}
+            <div>
+              <button
+                onClick={() => setIsClassOpen(!isClassOpen)}
+                className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all ${
+                  isClassSection
+                    ? "bg-sidebar-hover text-white border-brand font-semibold"
+                    : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <span className="w-5 flex justify-center text-center">
+                    <FontAwesomeIcon
+                      icon={faLandmark}
+                      className={`text-base ${isClassSection ? "text-brand" : ""}`}
+                    />
+                  </span>
+                  <span>Class</span>
+                </div>
+                <FontAwesomeIcon
+                  icon={isClassOpen ? faAngleDown : faChevronRight}
+                  className="text-xs opacity-70"
+                />
+              </button>
+
+              {isClassOpen && (
+                <div className="bg-[#031f3f] py-1.5 space-y-0.5">
+                  {classSubItems.map((subItem) => {
+                    const isActive = currentView === subItem.id;
+                    return (
+                      <button
+                        key={subItem.id}
+                        onClick={() => onSelectView(subItem.id)}
+                        className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
+                          isActive
+                            ? "text-brand font-bold"
+                            : "text-[#8a9bb5] hover:text-white"
+                        }`}
+                      >
+                        <FontAwesomeIcon
+                          icon={faChevronRight}
+                          className={`text-[9px] transition-transform ${
+                            isActive ? "text-brand opacity-100" : "opacity-40"
+                          }`}
+                        />
+                        <span>{subItem.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* 8. Subject (Direct Menu Item) */}
+            <button
+              onClick={() => onSelectView("all-subjects")}
+              className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all text-left ${
+                currentView === "all-subjects"
+                  ? "bg-sidebar-hover text-white border-brand font-semibold"
+                  : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <span className="w-5 flex justify-center text-center">
+                  <FontAwesomeIcon
+                    icon={faBookOpen}
+                    className={`text-base ${currentView === "all-subjects" ? "text-brand" : ""}`}
+                  />
+                </span>
+                <span>Subject</span>
+              </div>
+            </button>
+
+            {/* 9. Class Routine (Direct Menu Item) */}
+            <button
+              onClick={() => onSelectView("class-routine")}
+              className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all text-left ${
+                currentView === "class-routine"
+                  ? "bg-sidebar-hover text-white border-brand font-semibold"
+                  : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <span className="w-5 flex justify-center text-center">
+                  <FontAwesomeIcon
+                    icon={faCalendarDays}
+                    className={`text-base ${currentView === "class-routine" ? "text-brand" : ""}`}
+                  />
+                </span>
+                <span>Class Routine</span>
+              </div>
+            </button>
+
+            {/* 10. Attendance (Direct Menu Item) */}
+            <button
+              onClick={() => onSelectView("student-attendance")}
+              className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all text-left ${
+                currentView === "student-attendance"
+                  ? "bg-sidebar-hover text-white border-brand font-semibold"
+                  : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <span className="w-5 flex justify-center text-center">
+                  <FontAwesomeIcon
+                    icon={faClipboardUser}
+                    className={`text-base ${currentView === "student-attendance" ? "text-brand" : ""}`}
+                  />
+                </span>
+                <span>Attendance</span>
+              </div>
+            </button>
+
+            {/* 11. Remaining Nav Items */}
             {remainingNavItems.map((item) => (
               <button
                 key={item.id}

@@ -31,6 +31,12 @@ import FeesCollection from "@/components/accounts/FeesCollection";
 import ExpensesList from "@/components/accounts/ExpensesList";
 import AddExpense from "@/components/accounts/AddExpense";
 
+import AllClasses from "@/components/classes/AllClasses";
+import AddClass from "@/components/classes/AddClass";
+import AllSubjects from "@/components/subjects/AllSubjects";
+import ClassRoutine from "@/components/routine/ClassRoutine";
+import StudentAttendance from "@/components/attendance/StudentAttendance";
+
 export default function Page() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [currentView, setCurrentView] = useState<NavViewType>("admin-dashboard");
@@ -163,6 +169,19 @@ export default function Page() {
           {currentView === "fees-collection" && <FeesCollection />}
           {currentView === "expenses-list" && <ExpensesList />}
           {currentView === "add-expense" && <AddExpense />}
+
+          {/* 7. Classes Section */}
+          {currentView === "all-classes" && <AllClasses />}
+          {currentView === "add-class" && <AddClass />}
+
+          {/* 8. Subject Section */}
+          {currentView === "all-subjects" && <AllSubjects />}
+
+          {/* 9. Class Routine Section */}
+          {currentView === "class-routine" && <ClassRoutine />}
+
+          {/* 10. Attendance Section */}
+          {currentView === "student-attendance" && <StudentAttendance />}
 
           {/* Persistent Page Footer with Designed by Wasim */}
           <Footer />
