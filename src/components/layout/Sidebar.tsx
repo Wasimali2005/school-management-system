@@ -6,6 +6,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faGraduationCap,
   faBars,
+  faXmark,
   faGaugeHigh,
   faUserGraduate,
   faChalkboardUser,
@@ -174,15 +175,16 @@ export default function Sidebar({
   const isUIElementsSection =
     currentView.startsWith("ui-");
 
-  const [isDashboardOpen, setIsDashboardOpen] = useState(isDashboardSection);
-  const [isStudentsOpen, setIsStudentsOpen] = useState(isStudentsSection);
-  const [isTeachersOpen, setIsTeachersOpen] = useState(isTeachersSection);
-  const [isParentsOpen, setIsParentsOpen] = useState(isParentsSection);
-  const [isLibraryOpen, setIsLibraryOpen] = useState(isLibrarySection);
-  const [isAccountOpen, setIsAccountOpen] = useState(isAccountSection);
-  const [isClassOpen, setIsClassOpen] = useState(isClassSection);
-  const [isExamOpen, setIsExamOpen] = useState(isExamSection);
-  const [isUIElementsOpen, setIsUIElementsOpen] = useState(isUIElementsSection);
+  // All accordions start collapsed (closed) by default as shown in Pic 1
+  const [isDashboardOpen, setIsDashboardOpen] = useState(false);
+  const [isStudentsOpen, setIsStudentsOpen] = useState(false);
+  const [isTeachersOpen, setIsTeachersOpen] = useState(false);
+  const [isParentsOpen, setIsParentsOpen] = useState(false);
+  const [isLibraryOpen, setIsLibraryOpen] = useState(false);
+  const [isAccountOpen, setIsAccountOpen] = useState(false);
+  const [isClassOpen, setIsClassOpen] = useState(false);
+  const [isExamOpen, setIsExamOpen] = useState(false);
+  const [isUIElementsOpen, setIsUIElementsOpen] = useState(false);
 
   return (
     <>
@@ -196,406 +198,525 @@ export default function Sidebar({
       )}
 
       <aside
-        className={`fixed top-0 left-0 bottom-0 z-40 w-64 bg-sidebar text-[#a5a5a5] flex flex-col h-full shrink-0 transition-transform duration-300 ease-in-out ${
-          isOpen ? "translate-x-0" : "-translate-x-full"
+        className={`fixed top-0 left-0 bottom-0 z-40 bg-sidebar text-[#a5a5a5] flex flex-col h-full shrink-0 transition-all duration-300 ease-in-out ${
+          isOpen
+            ? "w-64 translate-x-0"
+            : "w-0 -translate-x-full lg:w-20 lg:translate-x-0"
         }`}
       >
-        {/* Brand Header with Hamburger Toggle */}
-        <div className="h-16 flex items-center justify-between px-6 bg-brand text-white shrink-0">
-          <Link
-            href="/"
-            className="flex items-center gap-2.5 font-bold text-2xl tracking-wider text-white select-none hover:opacity-95 transition-opacity"
-          >
-            <FontAwesomeIcon icon={faGraduationCap} className="text-2xl" />
-            <span>AKKHOR</span>
-          </Link>
-          <button
-            onClick={onToggle}
-            aria-label="Toggle navigation sidebar"
-            className="text-white hover:text-white/80 p-1.5 rounded focus:outline-none focus:ring-2 focus:ring-white/30 transition-transform active:scale-95"
-          >
-            <FontAwesomeIcon icon={faBars} className="text-xl" />
-          </button>
+        {/* Brand Header */}
+        <div className="h-16 flex items-center justify-between bg-brand text-white shrink-0 overflow-hidden">
+          {isOpen ? (
+            /* Open Header with Full Logo and Hamburger Button (Pic 1) */
+            <div className="w-full flex items-center justify-between px-6">
+              <Link
+                href="/"
+                className="flex items-center gap-2.5 font-bold text-2xl tracking-wider text-white select-none hover:opacity-95 transition-opacity"
+              >
+                <FontAwesomeIcon icon={faGraduationCap} className="text-2xl" />
+                <span>AKKHOR</span>
+              </Link>
+              <button
+                onClick={onToggle}
+                aria-label="Collapse sidebar"
+                className="text-white hover:text-white/80 p-1.5 rounded focus:outline-none transition-transform active:scale-95 cursor-pointer"
+              >
+                <FontAwesomeIcon icon={faBars} className="text-xl" />
+              </button>
+            </div>
+          ) : (
+            /* Closed Header with Square Box & X Icon (Pic 2) */
+            <div className="w-full h-full flex items-center justify-center">
+              <button
+                onClick={onToggle}
+                aria-label="Expand sidebar"
+                className="w-full h-full flex items-center justify-center text-white hover:bg-brand-dark transition-colors cursor-pointer"
+              >
+                <FontAwesomeIcon icon={faXmark} className="text-2xl font-black" />
+              </button>
+            </div>
+          )}
         </div>
 
-        {/* Navigation Links with custom scrollbar */}
-        <div className="flex-1 overflow-y-auto py-3 custom-scrollbar">
+        {/* Navigation Links */}
+        <div className="flex-1 overflow-y-auto py-3 custom-scrollbar overflow-x-hidden">
           <nav className="space-y-0.5" aria-label="Main Navigation">
-            {/* 1. Dashboard Accordion */}
-            <div>
+            {/* 1. Dashboard */}
+            {isOpen ? (
+              <div>
+                <button
+                  onClick={() => setIsDashboardOpen(!isDashboardOpen)}
+                  className={`w-full flex items-center justify-between px-6 py-3.5 border-l-4 text-sm font-medium transition-all ${
+                    isDashboardSection
+                      ? "bg-sidebar-hover text-white border-brand font-semibold"
+                      : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="w-5 flex justify-center text-center">
+                      <FontAwesomeIcon
+                        icon={faGaugeHigh}
+                        className={`text-base ${isDashboardSection ? "text-brand" : ""}`}
+                      />
+                    </span>
+                    <span>Dashboard</span>
+                  </div>
+                  <FontAwesomeIcon
+                    icon={isDashboardOpen ? faAngleDown : faChevronRight}
+                    className="text-xs opacity-70"
+                  />
+                </button>
+
+                {isDashboardOpen && (
+                  <div className="bg-[#031f3f] py-1.5 space-y-0.5 animate-fade-in">
+                    {dashboardSubItems.map((subItem) => {
+                      const isActive = currentView === subItem.id;
+                      return (
+                        <button
+                          key={subItem.id}
+                          onClick={() => onSelectView(subItem.id)}
+                          className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
+                            isActive
+                              ? "text-brand font-bold"
+                              : "text-[#8a9bb5] hover:text-white"
+                          }`}
+                        >
+                          <FontAwesomeIcon
+                            icon={faChevronRight}
+                            className={`text-[9px] transition-transform ${
+                              isActive ? "text-brand opacity-100" : "opacity-40"
+                            }`}
+                          />
+                          <span>{subItem.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            ) : (
               <button
-                onClick={() => setIsDashboardOpen(!isDashboardOpen)}
-                className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all ${
+                onClick={() => onSelectView("admin-dashboard")}
+                title="Dashboard"
+                className={`w-full py-4 flex items-center justify-center transition-colors border-l-4 ${
                   isDashboardSection
-                    ? "bg-sidebar-hover text-white border-brand font-semibold"
+                    ? "bg-sidebar-hover text-brand border-brand"
                     : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
                 }`}
               >
-                <div className="flex items-center gap-3">
-                  <span className="w-5 flex justify-center text-center">
-                    <FontAwesomeIcon
-                      icon={faGaugeHigh}
-                      className={`text-base ${isDashboardSection ? "text-brand" : ""}`}
-                    />
-                  </span>
-                  <span>Dashboard</span>
-                </div>
-                <FontAwesomeIcon
-                  icon={isDashboardOpen ? faAngleDown : faChevronRight}
-                  className="text-xs opacity-70"
-                />
+                <FontAwesomeIcon icon={faGaugeHigh} className="text-xl" />
               </button>
+            )}
 
-              {isDashboardOpen && (
-                <div className="bg-[#031f3f] py-1.5 space-y-0.5">
-                  {dashboardSubItems.map((subItem) => {
-                    const isActive = currentView === subItem.id;
-                    return (
-                      <button
-                        key={subItem.id}
-                        onClick={() => onSelectView(subItem.id)}
-                        className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
-                          isActive
-                            ? "text-brand font-bold"
-                            : "text-[#8a9bb5] hover:text-white"
-                        }`}
-                      >
-                        <FontAwesomeIcon
-                          icon={faChevronRight}
-                          className={`text-[9px] transition-transform ${
-                            isActive ? "text-brand opacity-100" : "opacity-40"
+            {/* 2. Students */}
+            {isOpen ? (
+              <div>
+                <button
+                  onClick={() => setIsStudentsOpen(!isStudentsOpen)}
+                  className={`w-full flex items-center justify-between px-6 py-3.5 border-l-4 text-sm font-medium transition-all ${
+                    isStudentsSection
+                      ? "bg-sidebar-hover text-white border-brand font-semibold"
+                      : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="w-5 flex justify-center text-center">
+                      <FontAwesomeIcon
+                        icon={faUserGraduate}
+                        className={`text-base ${isStudentsSection ? "text-brand" : ""}`}
+                      />
+                    </span>
+                    <span>Students</span>
+                  </div>
+                  <FontAwesomeIcon
+                    icon={isStudentsOpen ? faAngleDown : faChevronRight}
+                    className="text-xs opacity-70"
+                  />
+                </button>
+
+                {isStudentsOpen && (
+                  <div className="bg-[#031f3f] py-1.5 space-y-0.5 animate-fade-in">
+                    {studentsSubItems.map((subItem) => {
+                      const isActive = currentView === subItem.id;
+                      return (
+                        <button
+                          key={subItem.id}
+                          onClick={() => onSelectView(subItem.id)}
+                          className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
+                            isActive
+                              ? "text-brand font-bold"
+                              : "text-[#8a9bb5] hover:text-white"
                           }`}
-                        />
-                        <span>{subItem.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* 2. Students Accordion */}
-            <div>
+                        >
+                          <FontAwesomeIcon
+                            icon={faChevronRight}
+                            className={`text-[9px] transition-transform ${
+                              isActive ? "text-brand opacity-100" : "opacity-40"
+                            }`}
+                          />
+                          <span>{subItem.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            ) : (
               <button
-                onClick={() => setIsStudentsOpen(!isStudentsOpen)}
-                className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all ${
+                onClick={() => onSelectView("all-students")}
+                title="Students"
+                className={`w-full py-4 flex items-center justify-center transition-colors border-l-4 ${
                   isStudentsSection
-                    ? "bg-sidebar-hover text-white border-brand font-semibold"
+                    ? "bg-sidebar-hover text-brand border-brand"
                     : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
                 }`}
               >
-                <div className="flex items-center gap-3">
-                  <span className="w-5 flex justify-center text-center">
-                    <FontAwesomeIcon
-                      icon={faUserGraduate}
-                      className={`text-base ${isStudentsSection ? "text-brand" : ""}`}
-                    />
-                  </span>
-                  <span>Students</span>
-                </div>
-                <FontAwesomeIcon
-                  icon={isStudentsOpen ? faAngleDown : faChevronRight}
-                  className="text-xs opacity-70"
-                />
+                <FontAwesomeIcon icon={faUserGraduate} className="text-xl" />
               </button>
+            )}
 
-              {isStudentsOpen && (
-                <div className="bg-[#031f3f] py-1.5 space-y-0.5">
-                  {studentsSubItems.map((subItem) => {
-                    const isActive = currentView === subItem.id;
-                    return (
-                      <button
-                        key={subItem.id}
-                        onClick={() => onSelectView(subItem.id)}
-                        className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
-                          isActive
-                            ? "text-brand font-bold"
-                            : "text-[#8a9bb5] hover:text-white"
-                        }`}
-                      >
-                        <FontAwesomeIcon
-                          icon={faChevronRight}
-                          className={`text-[9px] transition-transform ${
-                            isActive ? "text-brand opacity-100" : "opacity-40"
+            {/* 3. Teachers */}
+            {isOpen ? (
+              <div>
+                <button
+                  onClick={() => setIsTeachersOpen(!isTeachersOpen)}
+                  className={`w-full flex items-center justify-between px-6 py-3.5 border-l-4 text-sm font-medium transition-all ${
+                    isTeachersSection
+                      ? "bg-sidebar-hover text-white border-brand font-semibold"
+                      : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="w-5 flex justify-center text-center">
+                      <FontAwesomeIcon
+                        icon={faChalkboardUser}
+                        className={`text-base ${isTeachersSection ? "text-brand" : ""}`}
+                      />
+                    </span>
+                    <span>Teachers</span>
+                  </div>
+                  <FontAwesomeIcon
+                    icon={isTeachersOpen ? faAngleDown : faChevronRight}
+                    className="text-xs opacity-70"
+                  />
+                </button>
+
+                {isTeachersOpen && (
+                  <div className="bg-[#031f3f] py-1.5 space-y-0.5 animate-fade-in">
+                    {teachersSubItems.map((subItem) => {
+                      const isActive = currentView === subItem.id;
+                      return (
+                        <button
+                          key={subItem.id}
+                          onClick={() => onSelectView(subItem.id)}
+                          className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
+                            isActive
+                              ? "text-brand font-bold"
+                              : "text-[#8a9bb5] hover:text-white"
                           }`}
-                        />
-                        <span>{subItem.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* 3. Teachers Accordion */}
-            <div>
+                        >
+                          <FontAwesomeIcon
+                            icon={faChevronRight}
+                            className={`text-[9px] transition-transform ${
+                              isActive ? "text-brand opacity-100" : "opacity-40"
+                            }`}
+                          />
+                          <span>{subItem.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            ) : (
               <button
-                onClick={() => setIsTeachersOpen(!isTeachersOpen)}
-                className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all ${
+                onClick={() => onSelectView("all-teachers")}
+                title="Teachers"
+                className={`w-full py-4 flex items-center justify-center transition-colors border-l-4 ${
                   isTeachersSection
-                    ? "bg-sidebar-hover text-white border-brand font-semibold"
+                    ? "bg-sidebar-hover text-brand border-brand"
                     : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
                 }`}
               >
-                <div className="flex items-center gap-3">
-                  <span className="w-5 flex justify-center text-center">
-                    <FontAwesomeIcon
-                      icon={faChalkboardUser}
-                      className={`text-base ${isTeachersSection ? "text-brand" : ""}`}
-                    />
-                  </span>
-                  <span>Teachers</span>
-                </div>
-                <FontAwesomeIcon
-                  icon={isTeachersOpen ? faAngleDown : faChevronRight}
-                  className="text-xs opacity-70"
-                />
+                <FontAwesomeIcon icon={faChalkboardUser} className="text-xl" />
               </button>
+            )}
 
-              {isTeachersOpen && (
-                <div className="bg-[#031f3f] py-1.5 space-y-0.5">
-                  {teachersSubItems.map((subItem) => {
-                    const isActive = currentView === subItem.id;
-                    return (
-                      <button
-                        key={subItem.id}
-                        onClick={() => onSelectView(subItem.id)}
-                        className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
-                          isActive
-                            ? "text-brand font-bold"
-                            : "text-[#8a9bb5] hover:text-white"
-                        }`}
-                      >
-                        <FontAwesomeIcon
-                          icon={faChevronRight}
-                          className={`text-[9px] transition-transform ${
-                            isActive ? "text-brand opacity-100" : "opacity-40"
+            {/* 4. Parents */}
+            {isOpen ? (
+              <div>
+                <button
+                  onClick={() => setIsParentsOpen(!isParentsOpen)}
+                  className={`w-full flex items-center justify-between px-6 py-3.5 border-l-4 text-sm font-medium transition-all ${
+                    isParentsSection
+                      ? "bg-sidebar-hover text-white border-brand font-semibold"
+                      : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="w-5 flex justify-center text-center">
+                      <FontAwesomeIcon
+                        icon={faUsers}
+                        className={`text-base ${isParentsSection ? "text-brand" : ""}`}
+                      />
+                    </span>
+                    <span>Parents</span>
+                  </div>
+                  <FontAwesomeIcon
+                    icon={isParentsOpen ? faAngleDown : faChevronRight}
+                    className="text-xs opacity-70"
+                  />
+                </button>
+
+                {isParentsOpen && (
+                  <div className="bg-[#031f3f] py-1.5 space-y-0.5 animate-fade-in">
+                    {parentsSubItems.map((subItem) => {
+                      const isActive = currentView === subItem.id;
+                      return (
+                        <button
+                          key={subItem.id}
+                          onClick={() => onSelectView(subItem.id)}
+                          className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
+                            isActive
+                              ? "text-brand font-bold"
+                              : "text-[#8a9bb5] hover:text-white"
                           }`}
-                        />
-                        <span>{subItem.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* 4. Parents Accordion */}
-            <div>
+                        >
+                          <FontAwesomeIcon
+                            icon={faChevronRight}
+                            className={`text-[9px] transition-transform ${
+                              isActive ? "text-brand opacity-100" : "opacity-40"
+                            }`}
+                          />
+                          <span>{subItem.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            ) : (
               <button
-                onClick={() => setIsParentsOpen(!isParentsOpen)}
-                className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all ${
+                onClick={() => onSelectView("all-parents")}
+                title="Parents"
+                className={`w-full py-4 flex items-center justify-center transition-colors border-l-4 ${
                   isParentsSection
-                    ? "bg-sidebar-hover text-white border-brand font-semibold"
+                    ? "bg-sidebar-hover text-brand border-brand"
                     : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
                 }`}
               >
-                <div className="flex items-center gap-3">
-                  <span className="w-5 flex justify-center text-center">
-                    <FontAwesomeIcon
-                      icon={faUsers}
-                      className={`text-base ${isParentsSection ? "text-brand" : ""}`}
-                    />
-                  </span>
-                  <span>Parents</span>
-                </div>
-                <FontAwesomeIcon
-                  icon={isParentsOpen ? faAngleDown : faChevronRight}
-                  className="text-xs opacity-70"
-                />
+                <FontAwesomeIcon icon={faUsers} className="text-xl" />
               </button>
+            )}
 
-              {isParentsOpen && (
-                <div className="bg-[#031f3f] py-1.5 space-y-0.5">
-                  {parentsSubItems.map((subItem) => {
-                    const isActive = currentView === subItem.id;
-                    return (
-                      <button
-                        key={subItem.id}
-                        onClick={() => onSelectView(subItem.id)}
-                        className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
-                          isActive
-                            ? "text-brand font-bold"
-                            : "text-[#8a9bb5] hover:text-white"
-                        }`}
-                      >
-                        <FontAwesomeIcon
-                          icon={faChevronRight}
-                          className={`text-[9px] transition-transform ${
-                            isActive ? "text-brand opacity-100" : "opacity-40"
+            {/* 5. Library */}
+            {isOpen ? (
+              <div>
+                <button
+                  onClick={() => setIsLibraryOpen(!isLibraryOpen)}
+                  className={`w-full flex items-center justify-between px-6 py-3.5 border-l-4 text-sm font-medium transition-all ${
+                    isLibrarySection
+                      ? "bg-sidebar-hover text-white border-brand font-semibold"
+                      : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="w-5 flex justify-center text-center">
+                      <FontAwesomeIcon
+                        icon={faBook}
+                        className={`text-base ${isLibrarySection ? "text-brand" : ""}`}
+                      />
+                    </span>
+                    <span>Library</span>
+                  </div>
+                  <FontAwesomeIcon
+                    icon={isLibraryOpen ? faAngleDown : faChevronRight}
+                    className="text-xs opacity-70"
+                  />
+                </button>
+
+                {isLibraryOpen && (
+                  <div className="bg-[#031f3f] py-1.5 space-y-0.5 animate-fade-in">
+                    {librarySubItems.map((subItem) => {
+                      const isActive = currentView === subItem.id;
+                      return (
+                        <button
+                          key={subItem.id}
+                          onClick={() => onSelectView(subItem.id)}
+                          className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
+                            isActive
+                              ? "text-brand font-bold"
+                              : "text-[#8a9bb5] hover:text-white"
                           }`}
-                        />
-                        <span>{subItem.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* 5. Library Accordion */}
-            <div>
+                        >
+                          <FontAwesomeIcon
+                            icon={faChevronRight}
+                            className={`text-[9px] transition-transform ${
+                              isActive ? "text-brand opacity-100" : "opacity-40"
+                            }`}
+                          />
+                          <span>{subItem.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            ) : (
               <button
-                onClick={() => setIsLibraryOpen(!isLibraryOpen)}
-                className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all ${
+                onClick={() => onSelectView("all-books")}
+                title="Library"
+                className={`w-full py-4 flex items-center justify-center transition-colors border-l-4 ${
                   isLibrarySection
-                    ? "bg-sidebar-hover text-white border-brand font-semibold"
+                    ? "bg-sidebar-hover text-brand border-brand"
                     : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
                 }`}
               >
-                <div className="flex items-center gap-3">
-                  <span className="w-5 flex justify-center text-center">
-                    <FontAwesomeIcon
-                      icon={faBook}
-                      className={`text-base ${isLibrarySection ? "text-brand" : ""}`}
-                    />
-                  </span>
-                  <span>Library</span>
-                </div>
-                <FontAwesomeIcon
-                  icon={isLibraryOpen ? faAngleDown : faChevronRight}
-                  className="text-xs opacity-70"
-                />
+                <FontAwesomeIcon icon={faBook} className="text-xl" />
               </button>
+            )}
 
-              {isLibraryOpen && (
-                <div className="bg-[#031f3f] py-1.5 space-y-0.5">
-                  {librarySubItems.map((subItem) => {
-                    const isActive = currentView === subItem.id;
-                    return (
-                      <button
-                        key={subItem.id}
-                        onClick={() => onSelectView(subItem.id)}
-                        className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
-                          isActive
-                            ? "text-brand font-bold"
-                            : "text-[#8a9bb5] hover:text-white"
-                        }`}
-                      >
-                        <FontAwesomeIcon
-                          icon={faChevronRight}
-                          className={`text-[9px] transition-transform ${
-                            isActive ? "text-brand opacity-100" : "opacity-40"
+            {/* 6. Account */}
+            {isOpen ? (
+              <div>
+                <button
+                  onClick={() => setIsAccountOpen(!isAccountOpen)}
+                  className={`w-full flex items-center justify-between px-6 py-3.5 border-l-4 text-sm font-medium transition-all ${
+                    isAccountSection
+                      ? "bg-sidebar-hover text-white border-brand font-semibold"
+                      : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="w-5 flex justify-center text-center">
+                      <FontAwesomeIcon
+                        icon={faFileInvoiceDollar}
+                        className={`text-base ${isAccountSection ? "text-brand" : ""}`}
+                      />
+                    </span>
+                    <span>Account</span>
+                  </div>
+                  <FontAwesomeIcon
+                    icon={isAccountOpen ? faAngleDown : faChevronRight}
+                    className="text-xs opacity-70"
+                  />
+                </button>
+
+                {isAccountOpen && (
+                  <div className="bg-[#031f3f] py-1.5 space-y-0.5 animate-fade-in">
+                    {accountSubItems.map((subItem) => {
+                      const isActive = currentView === subItem.id;
+                      return (
+                        <button
+                          key={subItem.id}
+                          onClick={() => onSelectView(subItem.id)}
+                          className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
+                            isActive
+                              ? "text-brand font-bold"
+                              : "text-[#8a9bb5] hover:text-white"
                           }`}
-                        />
-                        <span>{subItem.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* 6. Account Accordion */}
-            <div>
+                        >
+                          <FontAwesomeIcon
+                            icon={faChevronRight}
+                            className={`text-[9px] transition-transform ${
+                              isActive ? "text-brand opacity-100" : "opacity-40"
+                            }`}
+                          />
+                          <span>{subItem.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            ) : (
               <button
-                onClick={() => setIsAccountOpen(!isAccountOpen)}
-                className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all ${
+                onClick={() => onSelectView("fees-collection")}
+                title="Account"
+                className={`w-full py-4 flex items-center justify-center transition-colors border-l-4 ${
                   isAccountSection
-                    ? "bg-sidebar-hover text-white border-brand font-semibold"
+                    ? "bg-sidebar-hover text-brand border-brand"
                     : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
                 }`}
               >
-                <div className="flex items-center gap-3">
-                  <span className="w-5 flex justify-center text-center">
-                    <FontAwesomeIcon
-                      icon={faFileInvoiceDollar}
-                      className={`text-base ${isAccountSection ? "text-brand" : ""}`}
-                    />
-                  </span>
-                  <span>Account</span>
-                </div>
-                <FontAwesomeIcon
-                  icon={isAccountOpen ? faAngleDown : faChevronRight}
-                  className="text-xs opacity-70"
-                />
+                <FontAwesomeIcon icon={faFileInvoiceDollar} className="text-xl" />
               </button>
+            )}
 
-              {isAccountOpen && (
-                <div className="bg-[#031f3f] py-1.5 space-y-0.5">
-                  {accountSubItems.map((subItem) => {
-                    const isActive = currentView === subItem.id;
-                    return (
-                      <button
-                        key={subItem.id}
-                        onClick={() => onSelectView(subItem.id)}
-                        className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
-                          isActive
-                            ? "text-brand font-bold"
-                            : "text-[#8a9bb5] hover:text-white"
-                        }`}
-                      >
-                        <FontAwesomeIcon
-                          icon={faChevronRight}
-                          className={`text-[9px] transition-transform ${
-                            isActive ? "text-brand opacity-100" : "opacity-40"
+            {/* 7. Class */}
+            {isOpen ? (
+              <div>
+                <button
+                  onClick={() => setIsClassOpen(!isClassOpen)}
+                  className={`w-full flex items-center justify-between px-6 py-3.5 border-l-4 text-sm font-medium transition-all ${
+                    isClassSection
+                      ? "bg-sidebar-hover text-white border-brand font-semibold"
+                      : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="w-5 flex justify-center text-center">
+                      <FontAwesomeIcon
+                        icon={faLandmark}
+                        className={`text-base ${isClassSection ? "text-brand" : ""}`}
+                      />
+                    </span>
+                    <span>Class</span>
+                  </div>
+                  <FontAwesomeIcon
+                    icon={isClassOpen ? faAngleDown : faChevronRight}
+                    className="text-xs opacity-70"
+                  />
+                </button>
+
+                {isClassOpen && (
+                  <div className="bg-[#031f3f] py-1.5 space-y-0.5 animate-fade-in">
+                    {classSubItems.map((subItem) => {
+                      const isActive = currentView === subItem.id;
+                      return (
+                        <button
+                          key={subItem.id}
+                          onClick={() => onSelectView(subItem.id)}
+                          className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
+                            isActive
+                              ? "text-brand font-bold"
+                              : "text-[#8a9bb5] hover:text-white"
                           }`}
-                        />
-                        <span>{subItem.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* 7. Class Accordion */}
-            <div>
+                        >
+                          <FontAwesomeIcon
+                            icon={faChevronRight}
+                            className={`text-[9px] transition-transform ${
+                              isActive ? "text-brand opacity-100" : "opacity-40"
+                            }`}
+                          />
+                          <span>{subItem.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            ) : (
               <button
-                onClick={() => setIsClassOpen(!isClassOpen)}
-                className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all ${
+                onClick={() => onSelectView("all-classes")}
+                title="Class"
+                className={`w-full py-4 flex items-center justify-center transition-colors border-l-4 ${
                   isClassSection
-                    ? "bg-sidebar-hover text-white border-brand font-semibold"
+                    ? "bg-sidebar-hover text-brand border-brand"
                     : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
                 }`}
               >
-                <div className="flex items-center gap-3">
-                  <span className="w-5 flex justify-center text-center">
-                    <FontAwesomeIcon
-                      icon={faLandmark}
-                      className={`text-base ${isClassSection ? "text-brand" : ""}`}
-                    />
-                  </span>
-                  <span>Class</span>
-                </div>
-                <FontAwesomeIcon
-                  icon={isClassOpen ? faAngleDown : faChevronRight}
-                  className="text-xs opacity-70"
-                />
+                <FontAwesomeIcon icon={faLandmark} className="text-xl" />
               </button>
+            )}
 
-              {isClassOpen && (
-                <div className="bg-[#031f3f] py-1.5 space-y-0.5">
-                  {classSubItems.map((subItem) => {
-                    const isActive = currentView === subItem.id;
-                    return (
-                      <button
-                        key={subItem.id}
-                        onClick={() => onSelectView(subItem.id)}
-                        className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
-                          isActive
-                            ? "text-brand font-bold"
-                            : "text-[#8a9bb5] hover:text-white"
-                        }`}
-                      >
-                        <FontAwesomeIcon
-                          icon={faChevronRight}
-                          className={`text-[9px] transition-transform ${
-                            isActive ? "text-brand opacity-100" : "opacity-40"
-                          }`}
-                        />
-                        <span>{subItem.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* 8. Subject (Direct Menu Item) */}
+            {/* 8. Subject */}
             <button
               onClick={() => onSelectView("all-subjects")}
-              className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all text-left ${
+              title="Subject"
+              className={`w-full flex items-center ${
+                isOpen ? "justify-between px-6 py-3.5" : "justify-center py-4"
+              } border-l-4 text-sm font-medium transition-all text-left ${
                 currentView === "all-subjects"
                   ? "bg-sidebar-hover text-white border-brand font-semibold"
                   : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
@@ -608,14 +729,17 @@ export default function Sidebar({
                     className={`text-base ${currentView === "all-subjects" ? "text-brand" : ""}`}
                   />
                 </span>
-                <span>Subject</span>
+                {isOpen && <span>Subject</span>}
               </div>
             </button>
 
-            {/* 9. Class Routine (Direct Menu Item) */}
+            {/* 9. Class Routine */}
             <button
               onClick={() => onSelectView("class-routine")}
-              className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all text-left ${
+              title="Class Routine"
+              className={`w-full flex items-center ${
+                isOpen ? "justify-between px-6 py-3.5" : "justify-center py-4"
+              } border-l-4 text-sm font-medium transition-all text-left ${
                 currentView === "class-routine"
                   ? "bg-sidebar-hover text-white border-brand font-semibold"
                   : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
@@ -628,14 +752,17 @@ export default function Sidebar({
                     className={`text-base ${currentView === "class-routine" ? "text-brand" : ""}`}
                   />
                 </span>
-                <span>Class Routine</span>
+                {isOpen && <span>Class Routine</span>}
               </div>
             </button>
 
-            {/* 10. Attendance (Direct Menu Item) */}
+            {/* 10. Attendance */}
             <button
               onClick={() => onSelectView("student-attendance")}
-              className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all text-left ${
+              title="Attendance"
+              className={`w-full flex items-center ${
+                isOpen ? "justify-between px-6 py-3.5" : "justify-center py-4"
+              } border-l-4 text-sm font-medium transition-all text-left ${
                 currentView === "student-attendance"
                   ? "bg-sidebar-hover text-white border-brand font-semibold"
                   : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
@@ -648,67 +775,84 @@ export default function Sidebar({
                     className={`text-base ${currentView === "student-attendance" ? "text-brand" : ""}`}
                   />
                 </span>
-                <span>Attendance</span>
+                {isOpen && <span>Attendance</span>}
               </div>
             </button>
 
-            {/* 11. Exam Accordion */}
-            <div>
+            {/* 11. Exam */}
+            {isOpen ? (
+              <div>
+                <button
+                  onClick={() => setIsExamOpen(!isExamOpen)}
+                  className={`w-full flex items-center justify-between px-6 py-3.5 border-l-4 text-sm font-medium transition-all ${
+                    isExamSection
+                      ? "bg-sidebar-hover text-white border-brand font-semibold"
+                      : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="w-5 flex justify-center text-center">
+                      <FontAwesomeIcon
+                        icon={faFileSignature}
+                        className={`text-base ${isExamSection ? "text-brand" : ""}`}
+                      />
+                    </span>
+                    <span>Exam</span>
+                  </div>
+                  <FontAwesomeIcon
+                    icon={isExamOpen ? faAngleDown : faChevronRight}
+                    className="text-xs opacity-70"
+                  />
+                </button>
+
+                {isExamOpen && (
+                  <div className="bg-[#031f3f] py-1.5 space-y-0.5 animate-fade-in">
+                    {examSubItems.map((subItem) => {
+                      const isActive = currentView === subItem.id;
+                      return (
+                        <button
+                          key={subItem.id}
+                          onClick={() => onSelectView(subItem.id)}
+                          className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
+                            isActive
+                              ? "text-brand font-bold"
+                              : "text-[#8a9bb5] hover:text-white"
+                          }`}
+                        >
+                          <FontAwesomeIcon
+                            icon={faChevronRight}
+                            className={`text-[9px] transition-transform ${
+                              isActive ? "text-brand opacity-100" : "opacity-40"
+                            }`}
+                          />
+                          <span>{subItem.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            ) : (
               <button
-                onClick={() => setIsExamOpen(!isExamOpen)}
-                className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all ${
+                onClick={() => onSelectView("exam-schedule")}
+                title="Exam"
+                className={`w-full py-4 flex items-center justify-center transition-colors border-l-4 ${
                   isExamSection
-                    ? "bg-sidebar-hover text-white border-brand font-semibold"
+                    ? "bg-sidebar-hover text-brand border-brand"
                     : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
                 }`}
               >
-                <div className="flex items-center gap-3">
-                  <span className="w-5 flex justify-center text-center">
-                    <FontAwesomeIcon
-                      icon={faFileSignature}
-                      className={`text-base ${isExamSection ? "text-brand" : ""}`}
-                    />
-                  </span>
-                  <span>Exam</span>
-                </div>
-                <FontAwesomeIcon
-                  icon={isExamOpen ? faAngleDown : faChevronRight}
-                  className="text-xs opacity-70"
-                />
+                <FontAwesomeIcon icon={faFileSignature} className="text-xl" />
               </button>
+            )}
 
-              {isExamOpen && (
-                <div className="bg-[#031f3f] py-1.5 space-y-0.5">
-                  {examSubItems.map((subItem) => {
-                    const isActive = currentView === subItem.id;
-                    return (
-                      <button
-                        key={subItem.id}
-                        onClick={() => onSelectView(subItem.id)}
-                        className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
-                          isActive
-                            ? "text-brand font-bold"
-                            : "text-[#8a9bb5] hover:text-white"
-                        }`}
-                      >
-                        <FontAwesomeIcon
-                          icon={faChevronRight}
-                          className={`text-[9px] transition-transform ${
-                            isActive ? "text-brand opacity-100" : "opacity-40"
-                          }`}
-                        />
-                        <span>{subItem.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* 12. Transport (Direct Menu Item) */}
+            {/* 12. Transport */}
             <button
               onClick={() => onSelectView("transport-list")}
-              className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all text-left ${
+              title="Transport"
+              className={`w-full flex items-center ${
+                isOpen ? "justify-between px-6 py-3.5" : "justify-center py-4"
+              } border-l-4 text-sm font-medium transition-all text-left ${
                 currentView === "transport-list"
                   ? "bg-sidebar-hover text-white border-brand font-semibold"
                   : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
@@ -721,14 +865,17 @@ export default function Sidebar({
                     className={`text-base ${currentView === "transport-list" ? "text-brand" : ""}`}
                   />
                 </span>
-                <span>Transport</span>
+                {isOpen && <span>Transport</span>}
               </div>
             </button>
 
-            {/* 13. Hostel (Direct Menu Item) */}
+            {/* 13. Hostel */}
             <button
               onClick={() => onSelectView("hostel-list")}
-              className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all text-left ${
+              title="Hostel"
+              className={`w-full flex items-center ${
+                isOpen ? "justify-between px-6 py-3.5" : "justify-center py-4"
+              } border-l-4 text-sm font-medium transition-all text-left ${
                 currentView === "hostel-list"
                   ? "bg-sidebar-hover text-white border-brand font-semibold"
                   : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
@@ -741,14 +888,17 @@ export default function Sidebar({
                     className={`text-base ${currentView === "hostel-list" ? "text-brand" : ""}`}
                   />
                 </span>
-                <span>Hostel</span>
+                {isOpen && <span>Hostel</span>}
               </div>
             </button>
 
-            {/* 14. Notice (Direct Menu Item) */}
+            {/* 14. Notice */}
             <button
               onClick={() => onSelectView("notice-board")}
-              className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all text-left ${
+              title="Notice"
+              className={`w-full flex items-center ${
+                isOpen ? "justify-between px-6 py-3.5" : "justify-center py-4"
+              } border-l-4 text-sm font-medium transition-all text-left ${
                 currentView === "notice-board"
                   ? "bg-sidebar-hover text-white border-brand font-semibold"
                   : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
@@ -761,14 +911,17 @@ export default function Sidebar({
                     className={`text-base ${currentView === "notice-board" ? "text-brand" : ""}`}
                   />
                 </span>
-                <span>Notice</span>
+                {isOpen && <span>Notice</span>}
               </div>
             </button>
 
-            {/* 15. Message (Direct Menu Item) */}
+            {/* 15. Message */}
             <button
               onClick={() => onSelectView("messaging")}
-              className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all text-left ${
+              title="Message"
+              className={`w-full flex items-center ${
+                isOpen ? "justify-between px-6 py-3.5" : "justify-center py-4"
+              } border-l-4 text-sm font-medium transition-all text-left ${
                 currentView === "messaging"
                   ? "bg-sidebar-hover text-white border-brand font-semibold"
                   : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
@@ -781,67 +934,84 @@ export default function Sidebar({
                     className={`text-base ${currentView === "messaging" ? "text-brand" : ""}`}
                   />
                 </span>
-                <span>Message</span>
+                {isOpen && <span>Message</span>}
               </div>
             </button>
 
-            {/* 16. UI Elements Accordion */}
-            <div>
+            {/* 16. UI Elements */}
+            {isOpen ? (
+              <div>
+                <button
+                  onClick={() => setIsUIElementsOpen(!isUIElementsOpen)}
+                  className={`w-full flex items-center justify-between px-6 py-3.5 border-l-4 text-sm font-medium transition-all ${
+                    isUIElementsSection
+                      ? "bg-sidebar-hover text-white border-brand font-semibold"
+                      : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="w-5 flex justify-center text-center">
+                      <FontAwesomeIcon
+                        icon={faLayerGroup}
+                        className={`text-base ${isUIElementsSection ? "text-brand" : ""}`}
+                      />
+                    </span>
+                    <span>UI Elements</span>
+                  </div>
+                  <FontAwesomeIcon
+                    icon={isUIElementsOpen ? faAngleDown : faChevronRight}
+                    className="text-xs opacity-70"
+                  />
+                </button>
+
+                {isUIElementsOpen && (
+                  <div className="bg-[#031f3f] py-1.5 space-y-0.5 animate-fade-in">
+                    {uiElementsSubItems.map((subItem) => {
+                      const isActive = currentView === subItem.id;
+                      return (
+                        <button
+                          key={subItem.id}
+                          onClick={() => onSelectView(subItem.id)}
+                          className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
+                            isActive
+                              ? "text-brand font-bold"
+                              : "text-[#8a9bb5] hover:text-white"
+                          }`}
+                        >
+                          <FontAwesomeIcon
+                            icon={faChevronRight}
+                            className={`text-[9px] transition-transform ${
+                              isActive ? "text-brand opacity-100" : "opacity-40"
+                            }`}
+                          />
+                          <span>{subItem.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            ) : (
               <button
-                onClick={() => setIsUIElementsOpen(!isUIElementsOpen)}
-                className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all ${
+                onClick={() => onSelectView("ui-alerts")}
+                title="UI Elements"
+                className={`w-full py-4 flex items-center justify-center transition-colors border-l-4 ${
                   isUIElementsSection
-                    ? "bg-sidebar-hover text-white border-brand font-semibold"
+                    ? "bg-sidebar-hover text-brand border-brand"
                     : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
                 }`}
               >
-                <div className="flex items-center gap-3">
-                  <span className="w-5 flex justify-center text-center">
-                    <FontAwesomeIcon
-                      icon={faLayerGroup}
-                      className={`text-base ${isUIElementsSection ? "text-brand" : ""}`}
-                    />
-                  </span>
-                  <span>UI Elements</span>
-                </div>
-                <FontAwesomeIcon
-                  icon={isUIElementsOpen ? faAngleDown : faChevronRight}
-                  className="text-xs opacity-70"
-                />
+                <FontAwesomeIcon icon={faLayerGroup} className="text-xl" />
               </button>
+            )}
 
-              {isUIElementsOpen && (
-                <div className="bg-[#031f3f] py-1.5 space-y-0.5">
-                  {uiElementsSubItems.map((subItem) => {
-                    const isActive = currentView === subItem.id;
-                    return (
-                      <button
-                        key={subItem.id}
-                        onClick={() => onSelectView(subItem.id)}
-                        className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
-                          isActive
-                            ? "text-brand font-bold"
-                            : "text-[#8a9bb5] hover:text-white"
-                        }`}
-                      >
-                        <FontAwesomeIcon
-                          icon={faChevronRight}
-                          className={`text-[9px] transition-transform ${
-                            isActive ? "text-brand opacity-100" : "opacity-40"
-                          }`}
-                        />
-                        <span>{subItem.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* 17. Map (Direct Menu Item) */}
+            {/* 17. Map */}
             <button
               onClick={() => onSelectView("campus-map")}
-              className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all text-left ${
+              title="Map"
+              className={`w-full flex items-center ${
+                isOpen ? "justify-between px-6 py-3.5" : "justify-center py-4"
+              } border-l-4 text-sm font-medium transition-all text-left ${
                 currentView === "campus-map"
                   ? "bg-sidebar-hover text-white border-brand font-semibold"
                   : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
@@ -854,14 +1024,17 @@ export default function Sidebar({
                     className={`text-base ${currentView === "campus-map" ? "text-brand" : ""}`}
                   />
                 </span>
-                <span>Map</span>
+                {isOpen && <span>Map</span>}
               </div>
             </button>
 
-            {/* 18. Account Setting (Direct Menu Item) */}
+            {/* 18. Account Setting */}
             <button
               onClick={() => onSelectView("account-settings")}
-              className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all text-left ${
+              title="Account"
+              className={`w-full flex items-center ${
+                isOpen ? "justify-between px-6 py-3.5" : "justify-center py-4"
+              } border-l-4 text-sm font-medium transition-all text-left ${
                 currentView === "account-settings"
                   ? "bg-sidebar-hover text-white border-brand font-semibold"
                   : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
@@ -874,7 +1047,7 @@ export default function Sidebar({
                     className={`text-base ${currentView === "account-settings" ? "text-brand" : ""}`}
                   />
                 </span>
-                <span>Account</span>
+                {isOpen && <span>Account</span>}
               </div>
             </button>
           </nav>

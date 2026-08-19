@@ -94,7 +94,7 @@ export default function Page() {
       {/* Main Content Area */}
       <div
         className={`flex-1 flex flex-col h-full overflow-hidden relative transition-all duration-300 ease-in-out ${
-          isSidebarOpen ? "lg:pl-64" : "lg:pl-0"
+          isSidebarOpen ? "lg:pl-64" : "lg:pl-20"
         }`}
       >
         {/* Top Header Bar */}
