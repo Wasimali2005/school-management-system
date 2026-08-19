@@ -24,6 +24,13 @@ import AllParents, { ParentRecord } from "@/components/parents/AllParents";
 import ParentDetails from "@/components/parents/ParentDetails";
 import AddParent from "@/components/parents/AddParent";
 
+import AllBooks from "@/components/library/AllBooks";
+import AddBook from "@/components/library/AddBook";
+
+import FeesCollection from "@/components/accounts/FeesCollection";
+import ExpensesList from "@/components/accounts/ExpensesList";
+import AddExpense from "@/components/accounts/AddExpense";
+
 export default function Page() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [currentView, setCurrentView] = useState<NavViewType>("admin-dashboard");
@@ -146,7 +153,18 @@ export default function Page() {
           )}
           {currentView === "add-parent" && <AddParent />}
 
-          {/* Page Footer with Designed by Wasim */}
+          {/* 5. Library Section */}
+          {currentView === "all-books" && (
+            <AllBooks onNavigateToAddBook={() => setCurrentView("add-book")} />
+          )}
+          {currentView === "add-book" && <AddBook />}
+
+          {/* 6. Accounts Section */}
+          {currentView === "fees-collection" && <FeesCollection />}
+          {currentView === "expenses-list" && <ExpensesList />}
+          {currentView === "add-expense" && <AddExpense />}
+
+          {/* Persistent Page Footer with Designed by Wasim */}
           <Footer />
         </main>
       </div>

@@ -45,7 +45,12 @@ export type NavViewType =
   | "teacher-payment"
   | "all-parents"
   | "parents-details"
-  | "add-parent";
+  | "add-parent"
+  | "all-books"
+  | "add-book"
+  | "fees-collection"
+  | "expenses-list"
+  | "add-expense";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -81,9 +86,18 @@ const parentsSubItems: { id: NavViewType; label: string }[] = [
   { id: "add-parent", label: "Add Parent" },
 ];
 
-const otherNavItems = [
-  { id: "library", label: "Library", icon: faBook, hasSubmenu: true },
-  { id: "account", label: "Account", icon: faFileInvoiceDollar, hasSubmenu: true },
+const librarySubItems: { id: NavViewType; label: string }[] = [
+  { id: "all-books", label: "All Book" },
+  { id: "add-book", label: "Add New Book" },
+];
+
+const accountSubItems: { id: NavViewType; label: string }[] = [
+  { id: "fees-collection", label: "All Fees Collection" },
+  { id: "expenses-list", label: "Expenses" },
+  { id: "add-expense", label: "Add Expenses" },
+];
+
+const remainingNavItems = [
   { id: "class", label: "Class", icon: faLandmark, hasSubmenu: true },
   { id: "subject", label: "Subject", icon: faBookOpen, hasSubmenu: false },
   { id: "class-routine", label: "Class Routine", icon: faCalendarDays, hasSubmenu: false },
@@ -119,11 +133,20 @@ export default function Sidebar({
     currentView === "all-parents" ||
     currentView === "parents-details" ||
     currentView === "add-parent";
+  const isLibrarySection =
+    currentView === "all-books" ||
+    currentView === "add-book";
+  const isAccountSection =
+    currentView === "fees-collection" ||
+    currentView === "expenses-list" ||
+    currentView === "add-expense";
 
   const [isDashboardOpen, setIsDashboardOpen] = useState(isDashboardSection);
   const [isStudentsOpen, setIsStudentsOpen] = useState(isStudentsSection);
   const [isTeachersOpen, setIsTeachersOpen] = useState(isTeachersSection);
   const [isParentsOpen, setIsParentsOpen] = useState(isParentsSection);
+  const [isLibraryOpen, setIsLibraryOpen] = useState(isLibrarySection);
+  const [isAccountOpen, setIsAccountOpen] = useState(isAccountSection);
 
   return (
     <>
@@ -374,8 +397,114 @@ export default function Sidebar({
               )}
             </div>
 
-            {/* 5. Other Nav Items */}
-            {otherNavItems.map((item) => (
+            {/* 5. Library Accordion */}
+            <div>
+              <button
+                onClick={() => setIsLibraryOpen(!isLibraryOpen)}
+                className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all ${
+                  isLibrarySection
+                    ? "bg-sidebar-hover text-white border-brand font-semibold"
+                    : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <span className="w-5 flex justify-center text-center">
+                    <FontAwesomeIcon
+                      icon={faBook}
+                      className={`text-base ${isLibrarySection ? "text-brand" : ""}`}
+                    />
+                  </span>
+                  <span>Library</span>
+                </div>
+                <FontAwesomeIcon
+                  icon={isLibraryOpen ? faAngleDown : faChevronRight}
+                  className="text-xs opacity-70"
+                />
+              </button>
+
+              {isLibraryOpen && (
+                <div className="bg-[#031f3f] py-1.5 space-y-0.5">
+                  {librarySubItems.map((subItem) => {
+                    const isActive = currentView === subItem.id;
+                    return (
+                      <button
+                        key={subItem.id}
+                        onClick={() => onSelectView(subItem.id)}
+                        className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
+                          isActive
+                            ? "text-brand font-bold"
+                            : "text-[#8a9bb5] hover:text-white"
+                        }`}
+                      >
+                        <FontAwesomeIcon
+                          icon={faChevronRight}
+                          className={`text-[9px] transition-transform ${
+                            isActive ? "text-brand opacity-100" : "opacity-40"
+                          }`}
+                        />
+                        <span>{subItem.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* 6. Account Accordion */}
+            <div>
+              <button
+                onClick={() => setIsAccountOpen(!isAccountOpen)}
+                className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all ${
+                  isAccountSection
+                    ? "bg-sidebar-hover text-white border-brand font-semibold"
+                    : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <span className="w-5 flex justify-center text-center">
+                    <FontAwesomeIcon
+                      icon={faFileInvoiceDollar}
+                      className={`text-base ${isAccountSection ? "text-brand" : ""}`}
+                    />
+                  </span>
+                  <span>Account</span>
+                </div>
+                <FontAwesomeIcon
+                  icon={isAccountOpen ? faAngleDown : faChevronRight}
+                  className="text-xs opacity-70"
+                />
+              </button>
+
+              {isAccountOpen && (
+                <div className="bg-[#031f3f] py-1.5 space-y-0.5">
+                  {accountSubItems.map((subItem) => {
+                    const isActive = currentView === subItem.id;
+                    return (
+                      <button
+                        key={subItem.id}
+                        onClick={() => onSelectView(subItem.id)}
+                        className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
+                          isActive
+                            ? "text-brand font-bold"
+                            : "text-[#8a9bb5] hover:text-white"
+                        }`}
+                      >
+                        <FontAwesomeIcon
+                          icon={faChevronRight}
+                          className={`text-[9px] transition-transform ${
+                            isActive ? "text-brand opacity-100" : "opacity-40"
+                          }`}
+                        />
+                        <span>{subItem.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* 7. Remaining Nav Items */}
+            {remainingNavItems.map((item) => (
               <button
                 key={item.id}
                 className="w-full flex items-center justify-between px-6 py-3 border-l-4 border-transparent text-sm font-medium text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover hover:border-brand transition-all text-left"
