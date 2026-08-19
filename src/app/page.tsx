@@ -43,6 +43,12 @@ import TransportList from "@/components/transport/TransportList";
 import HostelList from "@/components/hostel/HostelList";
 import NoticeBoard from "@/components/notice/NoticeBoard";
 
+import ComposeMessage from "@/components/messaging/ComposeMessage";
+import AlertsView from "@/components/ui-elements/AlertsView";
+import ButtonsView from "@/components/ui-elements/ButtonsView";
+import CampusMap from "@/components/map/CampusMap";
+import AccountSetting from "@/components/settings/AccountSetting";
+
 export default function Page() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [currentView, setCurrentView] = useState<NavViewType>("admin-dashboard");
@@ -201,6 +207,19 @@ export default function Page() {
 
           {/* 14. Notice Section */}
           {currentView === "notice-board" && <NoticeBoard />}
+
+          {/* 15. Messaging Section */}
+          {currentView === "messaging" && <ComposeMessage />}
+
+          {/* 16. UI Elements Section */}
+          {currentView === "ui-alerts" && <AlertsView />}
+          {currentView === "ui-buttons" && <ButtonsView />}
+
+          {/* 17. Campus Map Section */}
+          {currentView === "campus-map" && <CampusMap />}
+
+          {/* 18. Account Setting Section */}
+          {currentView === "account-settings" && <AccountSetting />}
 
           {/* Persistent Page Footer with Designed by Wasim */}
           <Footer />

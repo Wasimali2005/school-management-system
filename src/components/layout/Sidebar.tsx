@@ -60,7 +60,12 @@ export type NavViewType =
   | "exam-grades"
   | "transport-list"
   | "hostel-list"
-  | "notice-board";
+  | "notice-board"
+  | "messaging"
+  | "ui-alerts"
+  | "ui-buttons"
+  | "campus-map"
+  | "account-settings";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -117,11 +122,9 @@ const examSubItems: { id: NavViewType; label: string }[] = [
   { id: "exam-grades", label: "Exam Grades" },
 ];
 
-const remainingNavItems = [
-  { id: "message", label: "Message", icon: faEnvelope, hasSubmenu: false },
-  { id: "ui-elements", label: "UI Elements", icon: faLayerGroup, hasSubmenu: true },
-  { id: "map", label: "Map", icon: faMapLocationDot, hasSubmenu: false },
-  { id: "settings", label: "Account", icon: faGear, hasSubmenu: false },
+const uiElementsSubItems: { id: NavViewType; label: string }[] = [
+  { id: "ui-alerts", label: "Alert" },
+  { id: "ui-buttons", label: "Button" },
 ];
 
 export default function Sidebar({
@@ -158,6 +161,9 @@ export default function Sidebar({
   const isExamSection =
     currentView === "exam-schedule" ||
     currentView === "exam-grades";
+  const isUIElementsSection =
+    currentView === "ui-alerts" ||
+    currentView === "ui-buttons";
 
   const [isDashboardOpen, setIsDashboardOpen] = useState(isDashboardSection);
   const [isStudentsOpen, setIsStudentsOpen] = useState(isStudentsSection);
@@ -167,6 +173,7 @@ export default function Sidebar({
   const [isAccountOpen, setIsAccountOpen] = useState(isAccountSection);
   const [isClassOpen, setIsClassOpen] = useState(isClassSection);
   const [isExamOpen, setIsExamOpen] = useState(isExamSection);
+  const [isUIElementsOpen, setIsUIElementsOpen] = useState(isUIElementsSection);
 
   return (
     <>
@@ -749,26 +756,118 @@ export default function Sidebar({
               </div>
             </button>
 
-            {/* 15. Remaining Nav Items */}
-            {remainingNavItems.map((item) => (
+            {/* 15. Message (Direct Menu Item) */}
+            <button
+              onClick={() => onSelectView("messaging")}
+              className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all text-left ${
+                currentView === "messaging"
+                  ? "bg-sidebar-hover text-white border-brand font-semibold"
+                  : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <span className="w-5 flex justify-center text-center">
+                  <FontAwesomeIcon
+                    icon={faEnvelope}
+                    className={`text-base ${currentView === "messaging" ? "text-brand" : ""}`}
+                  />
+                </span>
+                <span>Message</span>
+              </div>
+            </button>
+
+            {/* 16. UI Elements Accordion */}
+            <div>
               <button
-                key={item.id}
-                className="w-full flex items-center justify-between px-6 py-3 border-l-4 border-transparent text-sm font-medium text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover hover:border-brand transition-all text-left"
+                onClick={() => setIsUIElementsOpen(!isUIElementsOpen)}
+                className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all ${
+                  isUIElementsSection
+                    ? "bg-sidebar-hover text-white border-brand font-semibold"
+                    : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+                }`}
               >
                 <div className="flex items-center gap-3">
                   <span className="w-5 flex justify-center text-center">
-                    <FontAwesomeIcon icon={item.icon} className="text-base" />
+                    <FontAwesomeIcon
+                      icon={faLayerGroup}
+                      className={`text-base ${isUIElementsSection ? "text-brand" : ""}`}
+                    />
                   </span>
-                  <span>{item.label}</span>
+                  <span>UI Elements</span>
                 </div>
-                {item.hasSubmenu && (
-                  <FontAwesomeIcon
-                    icon={faChevronRight}
-                    className="text-[11px] opacity-70"
-                  />
-                )}
+                <FontAwesomeIcon
+                  icon={isUIElementsOpen ? faAngleDown : faChevronRight}
+                  className="text-xs opacity-70"
+                />
               </button>
-            ))}
+
+              {isUIElementsOpen && (
+                <div className="bg-[#031f3f] py-1.5 space-y-0.5">
+                  {uiElementsSubItems.map((subItem) => {
+                    const isActive = currentView === subItem.id;
+                    return (
+                      <button
+                        key={subItem.id}
+                        onClick={() => onSelectView(subItem.id)}
+                        className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
+                          isActive
+                            ? "text-brand font-bold"
+                            : "text-[#8a9bb5] hover:text-white"
+                        }`}
+                      >
+                        <FontAwesomeIcon
+                          icon={faChevronRight}
+                          className={`text-[9px] transition-transform ${
+                            isActive ? "text-brand opacity-100" : "opacity-40"
+                          }`}
+                        />
+                        <span>{subItem.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* 17. Map (Direct Menu Item) */}
+            <button
+              onClick={() => onSelectView("campus-map")}
+              className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all text-left ${
+                currentView === "campus-map"
+                  ? "bg-sidebar-hover text-white border-brand font-semibold"
+                  : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <span className="w-5 flex justify-center text-center">
+                  <FontAwesomeIcon
+                    icon={faMapLocationDot}
+                    className={`text-base ${currentView === "campus-map" ? "text-brand" : ""}`}
+                  />
+                </span>
+                <span>Map</span>
+              </div>
+            </button>
+
+            {/* 18. Account Setting (Direct Menu Item) */}
+            <button
+              onClick={() => onSelectView("account-settings")}
+              className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all text-left ${
+                currentView === "account-settings"
+                  ? "bg-sidebar-hover text-white border-brand font-semibold"
+                  : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <span className="w-5 flex justify-center text-center">
+                  <FontAwesomeIcon
+                    icon={faGear}
+                    className={`text-base ${currentView === "account-settings" ? "text-brand" : ""}`}
+                  />
+                </span>
+                <span>Account</span>
+              </div>
+            </button>
           </nav>
         </div>
       </aside>
