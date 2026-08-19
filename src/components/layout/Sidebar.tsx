@@ -64,6 +64,11 @@ export type NavViewType =
   | "messaging"
   | "ui-alerts"
   | "ui-buttons"
+  | "ui-grid"
+  | "ui-modal"
+  | "ui-progress-bar"
+  | "ui-tab"
+  | "ui-widget"
   | "campus-map"
   | "account-settings";
 
@@ -125,6 +130,11 @@ const examSubItems: { id: NavViewType; label: string }[] = [
 const uiElementsSubItems: { id: NavViewType; label: string }[] = [
   { id: "ui-alerts", label: "Alert" },
   { id: "ui-buttons", label: "Button" },
+  { id: "ui-grid", label: "Grid" },
+  { id: "ui-modal", label: "Modal" },
+  { id: "ui-progress-bar", label: "Progress Bar" },
+  { id: "ui-tab", label: "Tab" },
+  { id: "ui-widget", label: "Widget" },
 ];
 
 export default function Sidebar({
@@ -162,8 +172,7 @@ export default function Sidebar({
     currentView === "exam-schedule" ||
     currentView === "exam-grades";
   const isUIElementsSection =
-    currentView === "ui-alerts" ||
-    currentView === "ui-buttons";
+    currentView.startsWith("ui-");
 
   const [isDashboardOpen, setIsDashboardOpen] = useState(isDashboardSection);
   const [isStudentsOpen, setIsStudentsOpen] = useState(isStudentsSection);

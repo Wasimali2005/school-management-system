@@ -46,6 +46,11 @@ import NoticeBoard from "@/components/notice/NoticeBoard";
 import ComposeMessage from "@/components/messaging/ComposeMessage";
 import AlertsView from "@/components/ui-elements/AlertsView";
 import ButtonsView from "@/components/ui-elements/ButtonsView";
+import GridView from "@/components/ui-elements/GridView";
+import ModalView from "@/components/ui-elements/ModalView";
+import ProgressBarView from "@/components/ui-elements/ProgressBarView";
+import TabView from "@/components/ui-elements/TabView";
+import WidgetsView from "@/components/ui-elements/WidgetsView";
 import CampusMap from "@/components/map/CampusMap";
 import AccountSetting from "@/components/settings/AccountSetting";
 
@@ -214,6 +219,11 @@ export default function Page() {
           {/* 16. UI Elements Section */}
           {currentView === "ui-alerts" && <AlertsView />}
           {currentView === "ui-buttons" && <ButtonsView />}
+          {currentView === "ui-grid" && <GridView />}
+          {currentView === "ui-modal" && <ModalView />}
+          {currentView === "ui-progress-bar" && <ProgressBarView />}
+          {currentView === "ui-tab" && <TabView />}
+          {currentView === "ui-widget" && <WidgetsView />}
 
           {/* 17. Campus Map Section */}
           {currentView === "campus-map" && <CampusMap />}
