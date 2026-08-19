@@ -55,7 +55,12 @@ export type NavViewType =
   | "add-class"
   | "all-subjects"
   | "class-routine"
-  | "student-attendance";
+  | "student-attendance"
+  | "exam-schedule"
+  | "exam-grades"
+  | "transport-list"
+  | "hostel-list"
+  | "notice-board";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -107,11 +112,12 @@ const classSubItems: { id: NavViewType; label: string }[] = [
   { id: "add-class", label: "Add New Class" },
 ];
 
+const examSubItems: { id: NavViewType; label: string }[] = [
+  { id: "exam-schedule", label: "Exam Schedule" },
+  { id: "exam-grades", label: "Exam Grades" },
+];
+
 const remainingNavItems = [
-  { id: "exam", label: "Exam", icon: faFileSignature, hasSubmenu: true },
-  { id: "transport", label: "Transport", icon: faBus, hasSubmenu: false },
-  { id: "hostel", label: "Hostel", icon: faBuilding, hasSubmenu: false },
-  { id: "notice", label: "Notice", icon: faClipboardList, hasSubmenu: false },
   { id: "message", label: "Message", icon: faEnvelope, hasSubmenu: false },
   { id: "ui-elements", label: "UI Elements", icon: faLayerGroup, hasSubmenu: true },
   { id: "map", label: "Map", icon: faMapLocationDot, hasSubmenu: false },
@@ -149,6 +155,9 @@ export default function Sidebar({
   const isClassSection =
     currentView === "all-classes" ||
     currentView === "add-class";
+  const isExamSection =
+    currentView === "exam-schedule" ||
+    currentView === "exam-grades";
 
   const [isDashboardOpen, setIsDashboardOpen] = useState(isDashboardSection);
   const [isStudentsOpen, setIsStudentsOpen] = useState(isStudentsSection);
@@ -157,6 +166,7 @@ export default function Sidebar({
   const [isLibraryOpen, setIsLibraryOpen] = useState(isLibrarySection);
   const [isAccountOpen, setIsAccountOpen] = useState(isAccountSection);
   const [isClassOpen, setIsClassOpen] = useState(isClassSection);
+  const [isExamOpen, setIsExamOpen] = useState(isExamSection);
 
   return (
     <>
@@ -626,7 +636,120 @@ export default function Sidebar({
               </div>
             </button>
 
-            {/* 11. Remaining Nav Items */}
+            {/* 11. Exam Accordion */}
+            <div>
+              <button
+                onClick={() => setIsExamOpen(!isExamOpen)}
+                className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all ${
+                  isExamSection
+                    ? "bg-sidebar-hover text-white border-brand font-semibold"
+                    : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <span className="w-5 flex justify-center text-center">
+                    <FontAwesomeIcon
+                      icon={faFileSignature}
+                      className={`text-base ${isExamSection ? "text-brand" : ""}`}
+                    />
+                  </span>
+                  <span>Exam</span>
+                </div>
+                <FontAwesomeIcon
+                  icon={isExamOpen ? faAngleDown : faChevronRight}
+                  className="text-xs opacity-70"
+                />
+              </button>
+
+              {isExamOpen && (
+                <div className="bg-[#031f3f] py-1.5 space-y-0.5">
+                  {examSubItems.map((subItem) => {
+                    const isActive = currentView === subItem.id;
+                    return (
+                      <button
+                        key={subItem.id}
+                        onClick={() => onSelectView(subItem.id)}
+                        className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
+                          isActive
+                            ? "text-brand font-bold"
+                            : "text-[#8a9bb5] hover:text-white"
+                        }`}
+                      >
+                        <FontAwesomeIcon
+                          icon={faChevronRight}
+                          className={`text-[9px] transition-transform ${
+                            isActive ? "text-brand opacity-100" : "opacity-40"
+                          }`}
+                        />
+                        <span>{subItem.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* 12. Transport (Direct Menu Item) */}
+            <button
+              onClick={() => onSelectView("transport-list")}
+              className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all text-left ${
+                currentView === "transport-list"
+                  ? "bg-sidebar-hover text-white border-brand font-semibold"
+                  : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <span className="w-5 flex justify-center text-center">
+                  <FontAwesomeIcon
+                    icon={faBus}
+                    className={`text-base ${currentView === "transport-list" ? "text-brand" : ""}`}
+                  />
+                </span>
+                <span>Transport</span>
+              </div>
+            </button>
+
+            {/* 13. Hostel (Direct Menu Item) */}
+            <button
+              onClick={() => onSelectView("hostel-list")}
+              className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all text-left ${
+                currentView === "hostel-list"
+                  ? "bg-sidebar-hover text-white border-brand font-semibold"
+                  : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <span className="w-5 flex justify-center text-center">
+                  <FontAwesomeIcon
+                    icon={faBuilding}
+                    className={`text-base ${currentView === "hostel-list" ? "text-brand" : ""}`}
+                  />
+                </span>
+                <span>Hostel</span>
+              </div>
+            </button>
+
+            {/* 14. Notice (Direct Menu Item) */}
+            <button
+              onClick={() => onSelectView("notice-board")}
+              className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all text-left ${
+                currentView === "notice-board"
+                  ? "bg-sidebar-hover text-white border-brand font-semibold"
+                  : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <span className="w-5 flex justify-center text-center">
+                  <FontAwesomeIcon
+                    icon={faClipboardList}
+                    className={`text-base ${currentView === "notice-board" ? "text-brand" : ""}`}
+                  />
+                </span>
+                <span>Notice</span>
+              </div>
+            </button>
+
+            {/* 15. Remaining Nav Items */}
             {remainingNavItems.map((item) => (
               <button
                 key={item.id}

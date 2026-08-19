@@ -37,6 +37,12 @@ import AllSubjects from "@/components/subjects/AllSubjects";
 import ClassRoutine from "@/components/routine/ClassRoutine";
 import StudentAttendance from "@/components/attendance/StudentAttendance";
 
+import ExamSchedule from "@/components/examination/ExamSchedule";
+import ExamGrades from "@/components/examination/ExamGrades";
+import TransportList from "@/components/transport/TransportList";
+import HostelList from "@/components/hostel/HostelList";
+import NoticeBoard from "@/components/notice/NoticeBoard";
+
 export default function Page() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [currentView, setCurrentView] = useState<NavViewType>("admin-dashboard");
@@ -182,6 +188,19 @@ export default function Page() {
 
           {/* 10. Attendance Section */}
           {currentView === "student-attendance" && <StudentAttendance />}
+
+          {/* 11. Examination Section */}
+          {currentView === "exam-schedule" && <ExamSchedule />}
+          {currentView === "exam-grades" && <ExamGrades />}
+
+          {/* 12. Transport Section */}
+          {currentView === "transport-list" && <TransportList />}
+
+          {/* 13. Hostel Section */}
+          {currentView === "hostel-list" && <HostelList />}
+
+          {/* 14. Notice Section */}
+          {currentView === "notice-board" && <NoticeBoard />}
 
           {/* Persistent Page Footer with Designed by Wasim */}
           <Footer />
