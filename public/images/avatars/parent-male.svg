@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="8" fill="#17479e" />
+  <!-- Head & Neck -->
+  <circle cx="60" cy="52" r="22" fill="#ffd1b3" />
+  <!-- Short Dark Hair -->
+  <path d="M38 48 C38 26 46 18 60 18 C74 18 82 26 82 48 C82 54 80 56 76 46 C72 34 68 28 60 28 C52 28 48 34 44 46 C40 56 38 54 38 48 Z" fill="#111827" />
+  <!-- Ears -->
+  <circle cx="37" cy="52" r="4.5" fill="#ffd1b3" />
+  <circle cx="83" cy="52" r="4.5" fill="#ffd1b3" />
+  <!-- Eyes & Smile -->
+  <circle cx="52" cy="50" r="2.5" fill="#1f2937" />
+  <circle cx="68" cy="50" r="2.5" fill="#1f2937" />
+  <path d="M54 62 Q60 67 66 62" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none" />
+  <!-- Suit & Green Tie -->
+  <path d="M26 120 C26 90 40 82 60 82 C80 82 94 90 94 120 Z" fill="#94a3b8" />
+  <path d="M50 82 L60 100 L70 82 Z" fill="#ffffff" />
+  <path d="M57 86 L63 86 L65 120 L55 120 Z" fill="#10b981" />
+</svg>

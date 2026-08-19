@@ -20,12 +20,16 @@ import TeacherDetails from "@/components/teachers/TeacherDetails";
 import AddTeacher from "@/components/teachers/AddTeacher";
 import TeacherPayment from "@/components/teachers/TeacherPayment";
 
+import AllParents, { ParentRecord } from "@/components/parents/AllParents";
+import ParentDetails from "@/components/parents/ParentDetails";
+import AddParent from "@/components/parents/AddParent";
+
 export default function Page() {
-  // Sidebar is open by default on desktop, collapsible via hamburger
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [currentView, setCurrentView] = useState<NavViewType>("admin-dashboard");
   const [selectedStudent, setSelectedStudent] = useState<StudentRecord | null>(null);
   const [selectedTeacher, setSelectedTeacher] = useState<TeacherRecord | null>(null);
+  const [selectedParent, setSelectedParent] = useState<ParentRecord | null>(null);
 
   const handleSelectStudent = (student: StudentRecord) => {
     setSelectedStudent(student);
@@ -37,32 +41,36 @@ export default function Page() {
     setCurrentView("teacher-details");
   };
 
+  const handleSelectParent = (parent: ParentRecord) => {
+    setSelectedParent(parent);
+    setCurrentView("parents-details");
+  };
+
   return (
     <div className="flex h-screen overflow-hidden bg-surface font-sans text-sm antialiased selection:bg-brand selection:text-white">
-      {/* Navigation Sidebar with collapsible Dashboard, Students, and Teachers submenus */}
+      {/* Navigation Sidebar */}
       <Sidebar
         isOpen={isSidebarOpen}
         onToggle={() => setIsSidebarOpen(!isSidebarOpen)}
         currentView={currentView}
         onSelectView={(view) => {
           setCurrentView(view);
-          // On small mobile screens, auto-close sidebar drawer upon selection
           if (typeof window !== "undefined" && window.innerWidth < 1024) {
             setIsSidebarOpen(false);
           }
         }}
       />
 
-      {/* Main Content Area - shifts dynamically when sidebar toggles */}
+      {/* Main Content Area */}
       <div
         className={`flex-1 flex flex-col h-full overflow-hidden relative transition-all duration-300 ease-in-out ${
           isSidebarOpen ? "lg:pl-64" : "lg:pl-0"
         }`}
       >
-        {/* Top Header Bar with Hamburger Button */}
+        {/* Top Header Bar */}
         <Topbar onToggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)} />
 
-        {/* Scrollable Dashboard & Pages Body */}
+        {/* Scrollable Main Body */}
         <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 custom-scrollbar">
           {/* 1. Dashboards */}
           {currentView === "admin-dashboard" && <AdminDashboard />}
@@ -122,6 +130,21 @@ export default function Page() {
           )}
           {currentView === "add-teacher" && <AddTeacher />}
           {currentView === "teacher-payment" && <TeacherPayment />}
+
+          {/* 4. Parents Section */}
+          {currentView === "all-parents" && (
+            <AllParents
+              onSelectParent={handleSelectParent}
+              onNavigateToAddParent={() => setCurrentView("add-parent")}
+            />
+          )}
+          {currentView === "parents-details" && (
+            <ParentDetails
+              parentData={selectedParent || undefined}
+              onEdit={() => setCurrentView("add-parent")}
+            />
+          )}
+          {currentView === "add-parent" && <AddParent />}
 
           {/* Page Footer with Designed by Wasim */}
           <Footer />

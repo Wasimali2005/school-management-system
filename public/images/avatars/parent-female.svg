@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="8" fill="#17479e" />
+  <!-- Head & Neck -->
+  <circle cx="60" cy="52" r="22" fill="#ffd1b3" />
+  <!-- Hair / Scarf -->
+  <path d="M38 52 C38 30 46 22 60 22 C74 22 82 30 82 52 C82 60 80 68 76 56 C74 46 70 38 60 38 C50 38 46 46 44 56 C40 68 38 60 38 52 Z" fill="#312e81" />
+  <!-- Eyes & Smile -->
+  <circle cx="52" cy="52" r="2.5" fill="#1f2937" />
+  <circle cx="68" cy="52" r="2.5" fill="#1f2937" />
+  <path d="M54 62 Q60 66 66 62" stroke="#e07a5f" stroke-width="1.5" stroke-linecap="round" fill="none" />
+  <!-- Formal Attire -->
+  <path d="M28 120 C28 92 40 84 60 84 C80 84 92 92 92 120 Z" fill="#0284c7" />
+  <path d="M52 84 L60 98 L68 84 Z" fill="#ffffff" />
+</svg>

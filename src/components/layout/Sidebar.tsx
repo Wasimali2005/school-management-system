@@ -42,7 +42,10 @@ export type NavViewType =
   | "all-teachers"
   | "teacher-details"
   | "add-teacher"
-  | "teacher-payment";
+  | "teacher-payment"
+  | "all-parents"
+  | "parents-details"
+  | "add-parent";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -72,8 +75,13 @@ const teachersSubItems: { id: NavViewType; label: string }[] = [
   { id: "teacher-payment", label: "Payment" },
 ];
 
+const parentsSubItems: { id: NavViewType; label: string }[] = [
+  { id: "all-parents", label: "All Parents" },
+  { id: "parents-details", label: "Parents Details" },
+  { id: "add-parent", label: "Add Parent" },
+];
+
 const otherNavItems = [
-  { id: "parents-nav", label: "Parents", icon: faUsers, hasSubmenu: true },
   { id: "library", label: "Library", icon: faBook, hasSubmenu: true },
   { id: "account", label: "Account", icon: faFileInvoiceDollar, hasSubmenu: true },
   { id: "class", label: "Class", icon: faLandmark, hasSubmenu: true },
@@ -107,10 +115,15 @@ export default function Sidebar({
     currentView === "teacher-details" ||
     currentView === "add-teacher" ||
     currentView === "teacher-payment";
+  const isParentsSection =
+    currentView === "all-parents" ||
+    currentView === "parents-details" ||
+    currentView === "add-parent";
 
   const [isDashboardOpen, setIsDashboardOpen] = useState(isDashboardSection);
   const [isStudentsOpen, setIsStudentsOpen] = useState(isStudentsSection);
   const [isTeachersOpen, setIsTeachersOpen] = useState(isTeachersSection);
+  const [isParentsOpen, setIsParentsOpen] = useState(isParentsSection);
 
   return (
     <>
@@ -149,7 +162,7 @@ export default function Sidebar({
         {/* Navigation Links with custom scrollbar */}
         <div className="flex-1 overflow-y-auto py-3 custom-scrollbar">
           <nav className="space-y-0.5" aria-label="Main Navigation">
-            {/* 1. Dashboard Accordion Item */}
+            {/* 1. Dashboard Accordion */}
             <div>
               <button
                 onClick={() => setIsDashboardOpen(!isDashboardOpen)}
@@ -174,7 +187,6 @@ export default function Sidebar({
                 />
               </button>
 
-              {/* Dashboard Submenu */}
               {isDashboardOpen && (
                 <div className="bg-[#031f3f] py-1.5 space-y-0.5">
                   {dashboardSubItems.map((subItem) => {
@@ -203,7 +215,7 @@ export default function Sidebar({
               )}
             </div>
 
-            {/* 2. Students Accordion Item */}
+            {/* 2. Students Accordion */}
             <div>
               <button
                 onClick={() => setIsStudentsOpen(!isStudentsOpen)}
@@ -228,7 +240,6 @@ export default function Sidebar({
                 />
               </button>
 
-              {/* Students Submenu */}
               {isStudentsOpen && (
                 <div className="bg-[#031f3f] py-1.5 space-y-0.5">
                   {studentsSubItems.map((subItem) => {
@@ -257,7 +268,7 @@ export default function Sidebar({
               )}
             </div>
 
-            {/* 3. Teachers Accordion Item */}
+            {/* 3. Teachers Accordion */}
             <div>
               <button
                 onClick={() => setIsTeachersOpen(!isTeachersOpen)}
@@ -282,7 +293,6 @@ export default function Sidebar({
                 />
               </button>
 
-              {/* Teachers Submenu */}
               {isTeachersOpen && (
                 <div className="bg-[#031f3f] py-1.5 space-y-0.5">
                   {teachersSubItems.map((subItem) => {
@@ -311,7 +321,60 @@ export default function Sidebar({
               )}
             </div>
 
-            {/* 4. Other Navigation Items */}
+            {/* 4. Parents Accordion */}
+            <div>
+              <button
+                onClick={() => setIsParentsOpen(!isParentsOpen)}
+                className={`w-full flex items-center justify-between px-6 py-3 border-l-4 text-sm font-medium transition-all ${
+                  isParentsSection
+                    ? "bg-sidebar-hover text-white border-brand font-semibold"
+                    : "border-transparent text-[#a5a5a5] hover:text-white hover:bg-sidebar-hover"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <span className="w-5 flex justify-center text-center">
+                    <FontAwesomeIcon
+                      icon={faUsers}
+                      className={`text-base ${isParentsSection ? "text-brand" : ""}`}
+                    />
+                  </span>
+                  <span>Parents</span>
+                </div>
+                <FontAwesomeIcon
+                  icon={isParentsOpen ? faAngleDown : faChevronRight}
+                  className="text-xs opacity-70"
+                />
+              </button>
+
+              {isParentsOpen && (
+                <div className="bg-[#031f3f] py-1.5 space-y-0.5">
+                  {parentsSubItems.map((subItem) => {
+                    const isActive = currentView === subItem.id;
+                    return (
+                      <button
+                        key={subItem.id}
+                        onClick={() => onSelectView(subItem.id)}
+                        className={`w-full flex items-center gap-2 pl-14 pr-6 py-2 text-xs font-medium transition-colors text-left ${
+                          isActive
+                            ? "text-brand font-bold"
+                            : "text-[#8a9bb5] hover:text-white"
+                        }`}
+                      >
+                        <FontAwesomeIcon
+                          icon={faChevronRight}
+                          className={`text-[9px] transition-transform ${
+                            isActive ? "text-brand opacity-100" : "opacity-40"
+                          }`}
+                        />
+                        <span>{subItem.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* 5. Other Nav Items */}
             {otherNavItems.map((item) => (
               <button
                 key={item.id}
