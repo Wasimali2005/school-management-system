@@ -160,7 +160,7 @@ export default function ExamGrades() {
                 type="text"
                 value={gradeName}
                 onChange={(e) => setGradeName(e.target.value)}
-                placeholder="e.g. A+"
+                placeholder="Grade Name"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -200,7 +200,7 @@ export default function ExamGrades() {
                 type="text"
                 value={percentFrom}
                 onChange={(e) => setPercentFrom(e.target.value)}
-                placeholder="90.00"
+                placeholder="0.00"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -230,7 +230,7 @@ export default function ExamGrades() {
               rows={3}
               value={comments}
               onChange={(e) => setComments(e.target.value)}
-              placeholder="e.g. Outstanding academic distinction in term exams"
+              placeholder="Comments / Remarks"
               className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all resize-none"
             />
           </div>

@@ -190,7 +190,7 @@ export default function NoticeBoard() {
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="e.g. Science Exhibition Announcement"
+                placeholder="Title"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -204,7 +204,7 @@ export default function NoticeBoard() {
                 type="text"
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
-                placeholder="e.g. All students are invited to register projects before 25th August."
+                placeholder="Details"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -222,7 +222,7 @@ export default function NoticeBoard() {
                   type="text"
                   value={postedBy}
                   onChange={(e) => setPostedBy(e.target.value)}
-                  placeholder="e.g. Wasim Ali / Admin Principal"
+                  placeholder="Posted By"
                   required
                   className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
                 />

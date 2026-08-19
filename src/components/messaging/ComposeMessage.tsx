@@ -69,7 +69,7 @@ export default function ComposeMessage() {
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="e.g. Faculty Monthly Coordination Meeting"
+                placeholder="Title"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
@@ -82,7 +82,7 @@ export default function ComposeMessage() {
                 type="text"
                 value={recipient}
                 onChange={(e) => setRecipient(e.target.value)}
-                placeholder="e.g. Prof. Tariq Mehmood, All Academic Faculty"
+                placeholder="Recipient"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
@@ -95,7 +95,7 @@ export default function ComposeMessage() {
                 rows={6}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Write your institutional broadcast or direct communication message here..."
+                placeholder="Write Message Here..."
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all resize-none"
               />
             </div>

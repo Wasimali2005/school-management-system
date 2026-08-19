@@ -170,7 +170,7 @@ export default function ExamSchedule() {
                 type="text"
                 value={examName}
                 onChange={(e) => setExamName(e.target.value)}
-                placeholder="e.g. Midterm Examination 2026"
+                placeholder="Exam Name"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>

@@ -120,7 +120,7 @@ export default function AddParent() {
                 name="firstName"
                 value={formData.firstName}
                 onChange={handleChange}
-                placeholder="e.g. Tariq"
+                placeholder="First Name"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -135,7 +135,7 @@ export default function AddParent() {
                 name="lastName"
                 value={formData.lastName}
                 onChange={handleChange}
-                placeholder="e.g. Mehmood"
+                placeholder="Last Name"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -168,7 +168,7 @@ export default function AddParent() {
                 name="occupation"
                 value={formData.occupation}
                 onChange={handleChange}
-                placeholder="e.g. Businessman / Doctor"
+                placeholder="Occupation"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
@@ -185,7 +185,7 @@ export default function AddParent() {
                 name="idNo"
                 value={formData.idNo}
                 onChange={handleChange}
-                placeholder="e.g. P-1009"
+                placeholder="ID Number"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
@@ -238,7 +238,7 @@ export default function AddParent() {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="parent@gmail.com"
+                placeholder="email@example.com"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
@@ -255,7 +255,7 @@ export default function AddParent() {
                 name="address"
                 value={formData.address}
                 onChange={handleChange}
-                placeholder="e.g. House #14, Street 5, Sector F-8/2, Islamabad"
+                placeholder="Address"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
@@ -269,7 +269,7 @@ export default function AddParent() {
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="03001234567"
+                placeholder="Phone Number"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>

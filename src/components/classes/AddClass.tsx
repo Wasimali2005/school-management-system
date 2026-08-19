@@ -111,7 +111,7 @@ export default function AddClass() {
                 name="teacherName"
                 value={formData.teacherName}
                 onChange={handleChange}
-                placeholder="e.g. Prof. Tariq Mehmood"
+                placeholder="Teacher Name"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -126,7 +126,7 @@ export default function AddClass() {
                 name="idNo"
                 value={formData.idNo}
                 onChange={handleChange}
-                placeholder="e.g. CLS-101"
+                placeholder="ID No"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
@@ -260,7 +260,7 @@ export default function AddClass() {
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="03001234567"
+                placeholder="Phone"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
@@ -274,7 +274,7 @@ export default function AddClass() {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="teacher@akkhorschool.edu.pk"
+                placeholder="email@example.com"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>

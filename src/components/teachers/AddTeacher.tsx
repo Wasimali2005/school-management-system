@@ -125,7 +125,7 @@ export default function AddTeacher() {
                 name="firstName"
                 value={formData.firstName}
                 onChange={handleChange}
-                placeholder="e.g. Tariq"
+                placeholder="First Name"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -140,7 +140,7 @@ export default function AddTeacher() {
                 name="lastName"
                 value={formData.lastName}
                 onChange={handleChange}
-                placeholder="e.g. Mehmood"
+                placeholder="Last Name"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -196,7 +196,7 @@ export default function AddTeacher() {
                 name="idNo"
                 value={formData.idNo}
                 onChange={handleChange}
-                placeholder="e.g. T-1009"
+                placeholder="ID Number"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
@@ -249,7 +249,7 @@ export default function AddTeacher() {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="teacher@akkhorschool.edu.pk"
+                placeholder="email@example.com"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
@@ -301,7 +301,7 @@ export default function AddTeacher() {
                 name="address"
                 value={formData.address}
                 onChange={handleChange}
-                placeholder="e.g. Sector F-8/2, Islamabad"
+                placeholder="Address"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
@@ -315,7 +315,7 @@ export default function AddTeacher() {
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="03001234567"
+                placeholder="Phone Number"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>

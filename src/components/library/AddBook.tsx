@@ -105,7 +105,7 @@ export default function AddBook() {
                 name="bookName"
                 value={formData.bookName}
                 onChange={handleChange}
-                placeholder="e.g. Modern College Physics"
+                placeholder="Book Name"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -120,7 +120,7 @@ export default function AddBook() {
                 name="subject"
                 value={formData.subject}
                 onChange={handleChange}
-                placeholder="e.g. Physics / Chemistry"
+                placeholder="Subject"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -135,7 +135,7 @@ export default function AddBook() {
                 name="writer"
                 value={formData.writer}
                 onChange={handleChange}
-                placeholder="e.g. Prof. Tariq Mehmood"
+                placeholder="Writter Name"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -173,7 +173,7 @@ export default function AddBook() {
                 name="idNo"
                 value={formData.idNo}
                 onChange={handleChange}
-                placeholder="e.g. BK-10025"
+                placeholder="ID No"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
@@ -187,7 +187,7 @@ export default function AddBook() {
                 name="publishingDate"
                 value={formData.publishingDate}
                 onChange={handleChange}
-                placeholder="e.g. 2024"
+                placeholder="Publishing Year"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>

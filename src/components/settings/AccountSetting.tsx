@@ -243,7 +243,7 @@ export default function AccountSetting() {
                 name="firstName"
                 value={formData.firstName}
                 onChange={handleChange}
-                placeholder="e.g. Wasim"
+                placeholder="First Name"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -258,7 +258,7 @@ export default function AccountSetting() {
                 name="lastName"
                 value={formData.lastName}
                 onChange={handleChange}
-                placeholder="e.g. Ali"
+                placeholder="Last Name"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -313,7 +313,7 @@ export default function AccountSetting() {
                 name="fatherName"
                 value={formData.fatherName}
                 onChange={handleChange}
-                placeholder="Muhammad Ali"
+                placeholder="Father's Name"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
@@ -327,7 +327,7 @@ export default function AccountSetting() {
                 name="motherName"
                 value={formData.motherName}
                 onChange={handleChange}
-                placeholder="Rashida Bibi"
+                placeholder="Mother's Name"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
@@ -402,7 +402,7 @@ export default function AccountSetting() {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="wasim.ali@akkhorschool.edu.pk"
+                placeholder="email@example.com"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
@@ -473,7 +473,7 @@ export default function AccountSetting() {
                 name="idNo"
                 value={formData.idNo}
                 onChange={handleChange}
-                placeholder="10005"
+                placeholder="ID No"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
@@ -487,7 +487,7 @@ export default function AccountSetting() {
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="+92 300 9856416"
+                placeholder="Phone"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
@@ -503,7 +503,7 @@ export default function AccountSetting() {
               name="address"
               value={formData.address}
               onChange={handleChange}
-              placeholder="e.g. Sector F-8/3, Islamabad, Pakistan"
+              placeholder="Address"
               className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all resize-none"
             />
           </div>

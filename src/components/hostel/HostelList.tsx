@@ -165,7 +165,7 @@ export default function HostelList() {
                 type="text"
                 value={hostelName}
                 onChange={(e) => setHostelName(e.target.value)}
-                placeholder="e.g. Jinnah Boys Hostel - Block A"
+                placeholder="Hostel Name"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -179,7 +179,7 @@ export default function HostelList() {
                 type="text"
                 value={roomNo}
                 onChange={(e) => setRoomNo(e.target.value)}
-                placeholder="e.g. HT-3006"
+                placeholder="Room Number"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -234,7 +234,7 @@ export default function HostelList() {
               type="text"
               value={costPerBed}
               onChange={(e) => setCostPerBed(e.target.value)}
-              placeholder="$50.00 / Rs. 15,000"
+              placeholder="Cost Per Bed"
               className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
             />
           </div>

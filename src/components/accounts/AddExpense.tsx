@@ -107,7 +107,7 @@ export default function AddExpense() {
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
-                placeholder="e.g. Science Lab Reagents"
+                placeholder="Name"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -122,7 +122,7 @@ export default function AddExpense() {
                 name="idNo"
                 value={formData.idNo}
                 onChange={handleChange}
-                placeholder="e.g. EXP-1008"
+                placeholder="ID No"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -159,7 +159,7 @@ export default function AddExpense() {
                 name="amount"
                 value={formData.amount}
                 onChange={handleChange}
-                placeholder="$2,500.00"
+                placeholder="Amount"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -177,7 +177,7 @@ export default function AddExpense() {
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="03001234567"
+                placeholder="Phone"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
@@ -191,7 +191,7 @@ export default function AddExpense() {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="payee@email.com"
+                placeholder="email@example.com"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>

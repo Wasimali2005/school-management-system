@@ -127,7 +127,7 @@ export default function AdmissionForm() {
                 name="firstName"
                 value={formData.firstName}
                 onChange={handleChange}
-                placeholder="e.g. Muhammad"
+                placeholder="First Name"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -142,7 +142,7 @@ export default function AdmissionForm() {
                 name="lastName"
                 value={formData.lastName}
                 onChange={handleChange}
-                placeholder="e.g. Bilal"
+                placeholder="Last Name"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -198,7 +198,7 @@ export default function AdmissionForm() {
                 name="roll"
                 value={formData.roll}
                 onChange={handleChange}
-                placeholder="e.g. 10025"
+                placeholder="Roll Number"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
@@ -244,14 +244,14 @@ export default function AdmissionForm() {
 
             <div>
               <label className="block text-xs font-semibold text-gray-700 mb-2">
-                E-Mail Address
+                E-Mail
               </label>
               <input
                 type="email"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="student@gmail.com"
+                placeholder="email@example.com"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
@@ -261,7 +261,7 @@ export default function AdmissionForm() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div>
               <label className="block text-xs font-semibold text-gray-700 mb-2">
-                Class / Grade <span className="text-red-500">*</span>
+                Class <span className="text-red-500">*</span>
               </label>
               <select
                 name="classNum"
@@ -271,10 +271,18 @@ export default function AdmissionForm() {
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               >
                 <option value="">Please Select Class *</option>
-                <option value="9">9th Class (Matric)</option>
-                <option value="10">10th Class (Matric)</option>
-                <option value="11">11th Grade (1st Year - Pre Medical / Engineering / CS)</option>
-                <option value="12">12th Grade (2nd Year)</option>
+                <option value="1">Class 1</option>
+                <option value="2">Class 2</option>
+                <option value="3">Class 3</option>
+                <option value="4">Class 4</option>
+                <option value="5">Class 5</option>
+                <option value="6">Class 6</option>
+                <option value="7">Class 7</option>
+                <option value="8">Class 8</option>
+                <option value="9">Class 9</option>
+                <option value="10">Class 10</option>
+                <option value="11">Class 11</option>
+                <option value="12">Class 12</option>
               </select>
             </div>
 
@@ -286,13 +294,14 @@ export default function AdmissionForm() {
                 name="section"
                 value={formData.section}
                 onChange={handleChange}
+                required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               >
                 <option value="">Please Select Section *</option>
-                <option value="A (Jinnah)">Section A (Jinnah)</option>
-                <option value="B (Iqbal)">Section B (Iqbal)</option>
-                <option value="C (Sir Syed)">Section C (Sir Syed)</option>
-                <option value="D (Liaquat)">Section D (Liaquat)</option>
+                <option value="A">Section A</option>
+                <option value="B">Section B</option>
+                <option value="C">Section C</option>
+                <option value="D">Section D</option>
               </select>
             </div>
 
@@ -305,7 +314,7 @@ export default function AdmissionForm() {
                 name="admissionId"
                 value={formData.admissionId}
                 onChange={handleChange}
-                placeholder="e.g. AK-2026-098"
+                placeholder="Admission ID"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
@@ -319,7 +328,7 @@ export default function AdmissionForm() {
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="03001234567"
+                placeholder="Phone Number"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>

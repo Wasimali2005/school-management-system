@@ -164,7 +164,7 @@ export default function TransportList() {
                 type="text"
                 value={routeName}
                 onChange={(e) => setRouteName(e.target.value)}
-                placeholder="e.g. Route 1: Rawalpindi Saddar to Campus"
+                placeholder="Route Name"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -178,7 +178,7 @@ export default function TransportList() {
                 type="text"
                 value={vehicleNo}
                 onChange={(e) => setVehicleNo(e.target.value)}
-                placeholder="e.g. ICT-9888"
+                placeholder="Vehicle Number"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -192,7 +192,7 @@ export default function TransportList() {
                 type="text"
                 value={driverName}
                 onChange={(e) => setDriverName(e.target.value)}
-                placeholder="e.g. Muhammad Rafiq"
+                placeholder="Driver Name"
                 required
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
@@ -209,7 +209,7 @@ export default function TransportList() {
                 type="text"
                 value={driverLicense}
                 onChange={(e) => setDriverLicense(e.target.value)}
-                placeholder="e.g. DLNC-025936"
+                placeholder="License Number"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
@@ -222,7 +222,7 @@ export default function TransportList() {
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="03001234567"
+                placeholder="Phone Number"
                 className="w-full px-4 py-3 bg-[#f0f1f3] border-none rounded text-sm text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand focus:bg-white transition-all"
               />
             </div>
